@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ismaile Alans | Game Sound Designer & Music Composer</title>
+    <meta name="description" content="Portfólio de Ismaile Alans — Sound Designer para Games, Compositor Musical, Foley, Áudio Interativo (FMOD) e Áudio Comercial.">
+
+    <!-- Google Fonts: Space Grotesk (Títulos), Inter (Corpo), JetBrains Mono (Tags Técnicas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tone.js para prévia sonora interativa nos slots de demonstração (quando ainda não houver MP3 vinculado) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- Configuração de Design Tokens do Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        studio: {
+                            bg: '#0A0D14',
+                            card: '#121722',
+                            cardHover: '#171E2D',
+                            border: '#1F2937',
+                            cyan: '#00E5FF',
+                            purple: '#8B5CF6',
+                        }
+                    },
+                    keyframes: {
+                        eqBounce: {
+                            '0%, 100%': { transform: 'scaleY(0.25)' },
+                            '50%': { transform: 'scaleY(1)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    },
+                    animation: {
+                        eq1: 'eqBounce 1.1s ease-in-out infinite',
+                        eq2: 'eqBounce 0.85s ease-in-out infinite 0.15s',
+                        eq3: 'eqBounce 1.25s ease-in-out infinite 0.3s',
+                        eq4: 'eqBounce 0.95s ease-in-out infinite 0.45s',
+                        eq5: 'eqBounce 1.15s ease-in-out infinite 0.2s',
+                        float: 'floatSlow 4s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-studio-bg text-slate-200 font-sans antialiased selection:bg-studio-cyan/30 selection:text-studio-cyan overflow-x-hidden">
+
+    <!-- ==================== BARRA DE NAVEGAÇÃO FIXA ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-studio-bg/80 backdrop-blur-lg border-b border-studio-border/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo da Marca -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-studio-cyan/20 to-studio-purple/20 border border-studio-cyan/40 flex items-center justify-center shadow-lg shadow-studio-cyan/10 group-hover:border-studio-cyan transition-colors">
+                        <!-- Ícone SVG de Onda Sonora -->
+                        <svg class="w-6 h-6 text-studio-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="4" y1="10" x2="4" y2="14"></line>
+                            <line x1="8" y1="6" x2="8" y2="18"></line>
+                            <line x1="12" y1="3" x2="12" y2="21"></line>
+                            <line x1="16" y1="7" x2="16" y2="17"></line>
+                            <line x1="20" y1="10" x2="20" y2="14"></line>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-base sm:text-lg tracking-wide text-white leading-tight group-hover:text-studio-cyan transition-colors">
+                            ISMAILE ALANS
+                        </span>
+                        <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-studio-cyan/90 font-medium">
+                            GAME AUDIO
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Navegação Principal">
+                    <a href="#inicio" data-i18n="nav_home" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Início</a>
+                    <a href="#game-audio" data-i18n="nav_portfolio" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Game Audio</a>
+                    <a href="#workflow" data-i18n="nav_workflow" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Workflow</a>
+                    <a href="#comercial" data-i18n="nav_commercial" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Áudio Comercial</a>
+                    <a href="#sobre" data-i18n="nav_about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Sobre</a>
+                </nav>
+
+                <!-- Controles Direitos (Idioma + CTA Contato + Menu Mobile) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Seletor de Idioma PT / EN -->
+                    <button id="langToggleBtn" type="button" onclick="toggleLanguage()" aria-label="Alternar Idioma PT/EN" class="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-studio-border bg-studio-card hover:border-studio-cyan/50 text-xs font-mono font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                        <span id="langPtBadge" class="text-studio-cyan">PT</span>
+                        <span class="text-slate-600">/</span>
+                        <span id="langEnBadge" class="text-slate-500">EN</span>
+                    </button>
+
+                    <!-- Botão CTA Desktop -->
+                    <a href="#contato" data-i18n="nav_contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-studio-cyan to-cyan-400 text-studio-bg font-display font-bold text-sm hover:shadow-lg hover:shadow-studio-cyan/25 transition-all active:scale-95">
+                        Contato
+                    </a>
+
+                    <!-- Botão Menu Mobile -->
+                    <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-label="Abrir Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-studio-border bg-studio-card text-slate-300 hover:text-studio-cyan hover:border-studio-cyan/50 transition-colors">
+                        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-studio-card/95 backdrop-blur-xl border-b border-studio-border">
+            <div class="px-4 pt-3 pb-5 space-y-2">
+                <a href="#inicio" onclick="closeMobileMenu()" data-i18n="nav_home" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-studio-cyan transition-colors">Início</a>
+                <a href="#game-audio" onclick="closeMobileMenu()" data-i18n="nav_portfolio" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-studio-cyan transition-colors">Game Audio</a>
+                <a href="#workflow" onclick="closeMobileMenu()" data-i18n="nav_workflow" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-studio-cyan transition-colors">Workflow</a>
+                <a href="#comercial" onclick="closeMobileMenu()" data-i18n="nav_commercial" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-studio-cyan transition-colors">Áudio Comercial</a>
+                <a href="#sobre" onclick="closeMobileMenu()" data-i18n="nav_about" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-studio-cyan transition-colors">Sobre</a>
+                <div class="pt-2">
+                    <a href="#contato" onclick="closeMobileMenu()" data-i18n="nav_contact" class="block text-center w-full px-4 py-3 rounded-xl bg-studio-cyan text-studio-bg font-display font-bold text-base">
+                        Contato
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== SEÇÃO HERO (#inicio) ==================== -->
+        <section id="inicio" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+            <!-- Canvas Animado de Ondas Sonoras / Equalizador em Segundo Plano -->
+            <canvas id="heroWaveformCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-55"></canvas>
+
+            <!-- Gradientes sutis de profundidade de estúdio -->
+            <div class="absolute top-20 left-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-studio-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 right-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-studio-purple/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+
+                    <!-- Badge de Disponibilidade -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-studio-card/90 border border-studio-cyan/30 backdrop-blur-md mb-6 shadow-lg shadow-black/20">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-studio-cyan opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-studio-cyan"></span>
+                        </span>
+                        <span data-i18n="hero_status" class="font-mono text-xs sm:text-sm text-studio-cyan font-medium tracking-wide">
+                            Disponível para projetos indie &amp; Game Jams
+                        </span>
+                    </div>
+
+                    <!-- Título Principal -->
+                    <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white mb-4">
+                        Ismaile <span class="text-transparent bg-clip-text bg-gradient-to-r from-studio-cyan via-sky-300 to-studio-purple">Alans</span>
+                    </h1>
+
+                    <!-- Subtítulo -->
+                    <p data-i18n="hero_subtitle" class="font-display text-xl sm:text-2xl lg:text-3xl font-medium text-slate-200 mb-5">
+                        Game Sound Designer &amp; Compositor Musical
+                    </p>
+
+                    <!-- Tagline Concisa -->
+                    <p data-i18n="hero_tagline" class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 leading-relaxed mb-8">
+                        Dando vida a mundos digitais através de efeitos sonoros (SFX) imersivos, foley orgânico, trilhas interativas e implementação técnica de áudio para jogos.
+                    </p>
+
+                    <!-- Botões CTA Primários -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-12 sm:mb-16">
+                        <button type="button" onclick="focusDemoReel()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-studio-cyan to-cyan-400 text-studio-bg font-display font-bold text-base shadow-lg shadow-studio-cyan/25 hover:brightness-110 transition-all active:scale-95 cursor-pointer">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <polygon points="6,4 20,12 6,20"></polygon>
+                            </svg>
+                            <span data-i18n="hero_cta_reel">Assistir Demo Reel</span>
+                        </button>
+
+                        <a id="heroWhatsappLink" href="https://wa.me/5551935017112" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-studio-card/90 border border-studio-border hover:border-studio-purple/60 text-white font-display font-semibold text-base hover:bg-studio-cardHover transition-all active:scale-95">
+                            <svg class="w-5 h-5 text-studio-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                            </svg>
+                            <span data-i18n="hero_cta_contact">Falar no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Container 16:9 do Demo Reel Principal -->
+                <div id="demoReelSection" class="max-w-4xl mx-auto">
+                    <div class="rounded-2xl p-1.5 bg-gradient-to-br from-studio-cyan/30 via-studio-border to-studio-purple/30 shadow-2xl shadow-black/60">
+                        <div class="rounded-xl bg-studio-card overflow-hidden border border-studio-border">
+
+                            <!-- Barra Superior estilo DAW / Studio Player -->
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-[#0D111A] border-b border-studio-border">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                                    <span class="ml-2 font-mono text-xs text-slate-400 truncate">
+                                        SHOWREEL_2026_MASTER_48KHZ.WAV
+                                    </span>
+                                </div>
+                                <span data-i18n="reel_badge" class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-studio-cyan bg-studio-cyan/10 px-2.5 py-0.5 rounded-md border border-studio-cyan/20">
+                                    GAME AUDIO DEMO REEL
+                                </span>
+                            </div>
+
+                            <!-- Área 16:9 Dinâmica (Recebe Embed do YouTube ou Placeholder Interativo) -->
+                            <div id="demoReelContainer" class="relative w-full aspect-video bg-[#080B11] flex items-center justify-center overflow-hidden">
+                                <!-- Renderizado via JavaScript com base no SITE_CONFIG.demoReel -->
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO PORTFÓLIO GAME AUDIO (#game-audio) ==================== -->
+        <section id="game-audio" class="py-20 sm:py-28 border-t border-studio-border/60 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Cabeçalho da Seção + Abas de Filtro -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-studio-cyan font-semibold block mb-2">
+                            // PORTFOLIO
+                        </span>
+                        <h2 data-i18n="portfolio_title" class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">
+                            Game Audio &amp; Redesigns
+                        </h2>
+                        <p data-i18n="portfolio_desc" class="text-slate-400 max-w-2xl text-base">
+                            Projetos selecionados de design sonoro, foley, composição musical e implementação interativa para jogos digitais.
+                        </p>
+                    </div>
+
+                    <!-- Abas de Filtro -->
+                    <div id="portfolioFilters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar projetos">
+                        <!-- Renderizado via JS para manter sincronia com PT/EN -->
+                    </div>
+                </div>
+
+                <!-- Grid de 4 Cards de Projeto -->
+                <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                    <!-- Cards gerados dinamicamente a partir de PORTFOLIO_DATA -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO WORKFLOW & FERRAMENTAS (#workflow) ==================== -->
+        <section id="workflow" class="py-20 sm:py-28 bg-[#0D111B]/70 border-t border-studio-border/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="font-mono text-xs uppercase tracking-[0.2em] text-studio-purple font-semibold block mb-2">
+                        // PIPELINE &amp; TECH STACK
+                    </span>
+                    <h2 data-i18n="workflow_title" class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">
+                        Workflow Técnico &amp; Ferramentas
+                    </h2>
+                    <p data-i18n="workflow_desc" class="text-slate-400 text-base">
+                        Do conceito sonoro à implementação na engine: um fluxo pensado para facilitar a vida de desenvolvedores indie e estúdios.
+                    </p>
+                </div>
+
+                <!-- Grid de 4 Colunas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- Card 1: Sound Design & Foley -->
+                    <div class="rounded-2xl bg-studio-card border border-studio-border p-6 hover:border-studio-cyan/50 transition-all group hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-studio-cyan/10 border border-studio-cyan/25 flex items-center justify-center text-studio-cyan mb-5 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="wf_1_title" class="font-display font-bold text-lg text-white mb-2">Sound Design &amp; Foley</h3>
+                        <p data-i18n="wf_1_desc" class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Gravação orgânica, síntese criativa, camadas de impacto (SFX) e ambiências imersivas sob medida para cada cena.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">SFX</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">Foley</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">UI Audio</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Composição Musical -->
+                    <div class="rounded-2xl bg-studio-card border border-studio-border p-6 hover:border-studio-purple/50 transition-all group hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-studio-purple/10 border border-studio-purple/25 flex items-center justify-center text-studio-purple mb-5 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="wf_2_title" class="font-display font-bold text-lg text-white mb-2">Composição Musical</h3>
+                        <p data-i18n="wf_2_desc" class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Trilhas originais, temas emocionais memoráveis, loops sem cortes e camadas verticais que acompanham a narrativa.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">OST</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">Stems</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">Loops</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Áudio Interativo -->
+                    <div class="rounded-2xl bg-studio-card border border-studio-border p-6 hover:border-studio-cyan/50 transition-all group hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-studio-cyan/10 border border-studio-cyan/25 flex items-center justify-center text-studio-cyan mb-5 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="wf_3_title" class="font-display font-bold text-lg text-white mb-2">Áudio Interativo</h3>
+                        <p data-i18n="wf_3_desc" class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Criação de eventos dinâmicos em FMOD Studio, transições adaptativas, randomização e parâmetros em tempo real.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">FMOD Studio</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">Adaptive</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Integração & Tech -->
+                    <div class="rounded-2xl bg-studio-card border border-studio-border p-6 hover:border-studio-purple/50 transition-all group hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-studio-purple/10 border border-studio-purple/25 flex items-center justify-center text-studio-purple mb-5 group-hover:scale-105 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="wf_4_title" class="font-display font-bold text-lg text-white mb-2">Integração &amp; Tech</h3>
+                        <p data-i18n="wf_4_desc" class="text-sm text-slate-400 leading-relaxed mb-4">
+                            Produção no Ableton Live, integração prática em Godot Engine, otimização de assets (.ogg/.wav) e organização de pipeline.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">Ableton Live</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">Godot</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">Git</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO ÁUDIO COMERCIAL (#comercial) ==================== -->
+        <section id="comercial" class="py-20 sm:py-24 border-t border-studio-border/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold block mb-2">
+                            // COMMERCIAL SERVICES
+                        </span>
+                        <h2 data-i18n="commercial_title" class="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
+                            Áudio Comercial &amp; Voz — Jingles e Locuções
+                        </h2>
+                        <p data-i18n="commercial_desc" class="text-slate-400 text-sm sm:text-base max-w-2xl">
+                            Além de projetos para games, sigo atendendo marcas, produtoras e anunciantes com produção de jingles, vinhetas e locuções comerciais com acabamento de estúdio.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dois Cards Lado a Lado: Jingles Comerciais & Locuções/Vinhetas -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+
+                    <!-- Coluna 1: Jingles Comerciais -->
+                    <div class="rounded-2xl bg-studio-card/80 border border-studio-border p-6 sm:p-7">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-studio-border/80">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-studio-cyan/10 border border-studio-cyan/20 flex items-center justify-center text-studio-cyan">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 data-i18n="comm_jingles_title" class="font-display font-bold text-lg text-white">Jingles Comerciais</h3>
+                                    <p data-i18n="comm_jingles_sub" class="font-mono text-xs text-slate-400">Identidade sonora &amp; trilhas publicitárias</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slots de Áudio de Jingles (Renderizados via JS) -->
+                        <div id="jinglesAudioList" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Coluna 2: Locuções & Vinhetas -->
+                    <div class="rounded-2xl bg-studio-card/80 border border-studio-border p-6 sm:p-7">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-studio-border/80">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-studio-purple/10 border border-studio-purple/20 flex items-center justify-center text-studio-purple">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 data-i18n="comm_vo_title" class="font-display font-bold text-lg text-white">Locuções &amp; Vinhetas</h3>
+                                    <p data-i18n="comm_vo_sub" class="font-mono text-xs text-slate-400">Voz comercial, varejo, institucional &amp; chamadas</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slots de Áudio de Locuções (Renderizados via JS) -->
+                        <div id="voiceoverAudioList" class="space-y-4"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO SOBRE (#sobre) ==================== -->
+        <section id="sobre" class="py-20 sm:py-28 bg-[#0D111B]/70 border-t border-studio-border/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Coluna Visual / Cartão de Identidade de Estúdio -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-gradient-to-br from-studio-card via-[#141B29] to-studio-bg border border-studio-border p-7 sm:p-8 relative overflow-hidden shadow-xl">
+                            <div class="absolute -top-12 -right-12 w-40 h-40 bg-studio-cyan/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-studio-cyan to-studio-purple p-[2px] shrink-0">
+                                    <div class="w-full h-full rounded-[14px] bg-studio-bg flex items-center justify-center font-display font-bold text-xl text-white">
+                                        IA
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-xl text-white">Ismaile Alans</h3>
+                                    <p data-i18n="about_role" class="font-mono text-xs text-studio-cyan">Sound Designer &amp; Composer</p>
+                                    <p class="font-mono text-xs text-slate-400 mt-0.5">Rio Grande do Sul, Brasil • Remote</p>
+                                </div>
+                            </div>
+
+                            <!-- Destaques Técnicos -->
+                            <div class="space-y-3 border-t border-studio-border pt-5">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span data-i18n="spec_daw" class="text-slate-400">DAW Principal</span>
+                                    <span class="font-mono text-xs text-white bg-white/5 px-2.5 py-1 rounded-md border border-white/10">Ableton Live</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span data-i18n="spec_middleware" class="text-slate-400">Middleware</span>
+                                    <span class="font-mono text-xs text-white bg-white/5 px-2.5 py-1 rounded-md border border-white/10">FMOD Studio</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span data-i18n="spec_engine" class="text-slate-400">Engine &amp; Código</span>
+                                    <span class="font-mono text-xs text-white bg-white/5 px-2.5 py-1 rounded-md border border-white/10">Godot / Scripting</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span data-i18n="spec_delivery" class="text-slate-400">Padrão de Entrega</span>
+                                    <span class="font-mono text-xs text-studio-cyan bg-studio-cyan/10 px-2.5 py-1 rounded-md border border-studio-cyan/20">48kHz / 24-bit WAV &amp; OGG</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna de Texto (Bio Profissional) -->
+                    <div class="lg:col-span-7">
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-studio-cyan font-semibold block mb-2">
+                            // ABOUT ME
+                        </span>
+                        <h2 data-i18n="about_title" class="font-display font-bold text-3xl sm:text-4xl text-white mb-6">
+                            Onde a sensibilidade musical encontra a lógica da programação.
+                        </h2>
+
+                        <div class="space-y-4 text-slate-300 leading-relaxed text-base">
+                            <p data-i18n="about_p1">
+                                Sou Ismaile Alans, músico, produtor de áudio e Sound Designer dedicado ao universo de jogos digitais. Minha trajetória começou na produção musical e no áudio comercial, e hoje concentro minha energia e estudos contínuos em Game Audio — criando efeitos sonoros originais, ambiências ricas e trilhas interativas que dão peso, ritmo e identidade a cada jogada.
+                            </p>
+                            <p data-i18n="about_p2">
+                                Meu grande diferencial para equipes de desenvolvimento é unir o ouvido criativo a uma base técnica sólida em tecnologia e programação. Por compreender como funcionam motores de jogo, estados, gatilhos e otimização de memória, não entrego apenas arquivos soltos: penso no som como parte viva do gameplay, reduzindo atritos na integração e economizando horas valiosas do time dev.
+                            </p>
+                            <p data-i18n="about_p3">
+                                Se você está construindo um jogo indie, montando equipe para uma Game Jam ou precisa elevar o nível de imersão do seu projeto, vamos conversar.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== RODAPÉ & CONTATO (#contato) ==================== -->
+    <footer id="contato" class="pt-20 pb-12 border-t border-studio-border bg-[#07090F]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Cabeçalho do Contato -->
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-studio-cyan font-semibold block mb-2">
+                    // LET'S COLLABORATE
+                </span>
+                <h2 data-i18n="contact_title" class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">
+                    Vamos dar voz e impacto ao seu jogo?
+                </h2>
+                <p data-i18n="contact_desc" class="text-slate-400 text-base">
+                    Aberto a novos projetos indie, freelas de Sound Design, trilhas originais, Game Jams e produções comerciais.
+                </p>
+            </div>
+
+            <!-- Grid de Contatos Diretos e Redes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto mb-14">
+
+                <!-- WhatsApp (Link Real Pré-preenchido) -->
+                <a id="contactWhatsapp" href="https://wa.me/5551935017112" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-studio-card border border-studio-border hover:border-emerald-400/60 hover:bg-studio-cardHover transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-mono text-xs text-slate-400">WhatsApp</p>
+                        <p id="contactWhatsappText" class="font-display font-semibold text-white truncate group-hover:text-emerald-400 transition-colors">(51) 93501-7112</p>
+                    </div>
+                </a>
+
+                <!-- Instagram (Link Real Pré-preenchido) -->
+                <a id="contactInstagram" href="https://www.instagram.com/ismaile_sound_designer/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-studio-card border border-studio-border hover:border-pink-400/60 hover:bg-studio-cardHover transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/25 flex items-center justify-center text-pink-400 shrink-0 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-mono text-xs text-slate-400">Instagram</p>
+                        <p id="contactInstagramText" class="font-display font-semibold text-white truncate group-hover:text-pink-400 transition-colors">@ismaile_sound_designer</p>
+                    </div>
+                </a>
+
+                <!-- E-mail Profissional (Com cópia rápida) -->
+                <button type="button" onclick="handleEmailClick()" class="flex items-center gap-4 p-4 rounded-2xl bg-studio-card border border-studio-border hover:border-studio-cyan/60 hover:bg-studio-cardHover transition-all group text-left cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-studio-cyan/10 border border-studio-cyan/25 flex items-center justify-center text-studio-cyan shrink-0 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p data-i18n="contact_email_label" class="font-mono text-xs text-slate-400">E-mail (clique para copiar)</p>
+                        <p id="contactEmailText" class="font-display font-semibold text-white truncate group-hover:text-studio-cyan transition-colors">seuemail@exemplo.com</p>
+                    </div>
+                </button>
+
+                <!-- YouTube -->
+                <a id="contactYoutube" href="#contato" onclick="return handleOptionalSocialClick(event, 'youtube')" class="flex items-center gap-4 p-4 rounded-2xl bg-studio-card border border-studio-border hover:border-red-500/60 hover:bg-studio-cardHover transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-400 shrink-0 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <rect x="2" y="5" width="20" height="14" rx="4" ry="4"></rect>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-mono text-xs text-slate-400">YouTube</p>
+                        <p id="contactYoutubeText" class="font-display font-semibold text-white truncate group-hover:text-red-400 transition-colors">Canal / Demo Reels</p>
+                    </div>
+                </a>
+
+                <!-- LinkedIn -->
+                <a id="contactLinkedin" href="#contato" onclick="return handleOptionalSocialClick(event, 'linkedin')" class="flex items-center gap-4 p-4 rounded-2xl bg-studio-card border border-studio-border hover:border-sky-400/60 hover:bg-studio-cardHover transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 shrink-0 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-mono text-xs text-slate-400">LinkedIn</p>
+                        <p id="contactLinkedinText" class="font-display font-semibold text-white truncate group-hover:text-sky-400 transition-colors">Perfil Profissional</p>
+                    </div>
+                </a>
+
+                <!-- Itch.io -->
+                <a id="contactItchio" href="#contato" onclick="return handleOptionalSocialClick(event, 'itchio')" class="flex items-center gap-4 p-4 rounded-2xl bg-studio-card border border-studio-border hover:border-studio-purple/60 hover:bg-studio-cardHover transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-studio-purple/10 border border-studio-purple/25 flex items-center justify-center text-studio-purple shrink-0 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-mono text-xs text-slate-400">Itch.io</p>
+                        <p id="contactItchioText" class="font-display font-semibold text-white truncate group-hover:text-studio-purple transition-colors">Game Jams &amp; Projetos</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Linha de Copyright -->
+            <div class="pt-8 border-t border-studio-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Ismaile Alans — Game Sound Designer &amp; Composer.</p>
+                <p class="font-mono text-[11px] text-slate-500">
+                    48kHz / 24-bit • Built for Indie Games
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DE PROJETO (VÍDEO / ÁUDIO) ==================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="relative w-full max-w-3xl rounded-2xl bg-studio-card border border-studio-border shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+
+            <!-- Topo do Modal -->
+            <div class="flex items-center justify-between px-5 sm:px-6 py-4 bg-[#0D111A] border-b border-studio-border shrink-0">
+                <div class="min-w-0 pr-4">
+                    <span id="modalCategory" class="font-mono text-[11px] uppercase tracking-wider text-studio-cyan block">CATEGORY</span>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl text-white truncate">Título do Projeto</h3>
+                </div>
+                <button type="button" onclick="closeProjectModal()" aria-label="Fechar janela" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Conteúdo do Modal (Com rolagem interna se necessário) -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+                <!-- Área de Mídia (YouTube Iframe, Player MP3 ou Estado de Prévia) -->
+                <div id="modalMediaContainer" class="w-full rounded-xl overflow-hidden bg-[#080B11] border border-studio-border">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <!-- Descrição e Tags -->
+                <div>
+                    <p id="modalDescription" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4"></p>
+                    <div id="modalTags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICAÇÃO TOAST (Substitui alert()) ==================== -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-studio-card border border-studio-cyan/50 px-4 py-3 shadow-2xl shadow-black/60 backdrop-blur-lg">
+        <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-studio-cyan shrink-0"></span>
+            <p id="toastMessage" class="text-sm text-white font-medium"></p>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT PRINCIPAL & CONFIGURAÇÃO CENTRALIZADA ==================== -->
+    <script>
+        /**
+         * ============================================================================
+         * 🎛️ CONFIGURAÇÃO CENTRAL DO PORTFÓLIO — EDITE APENAS AQUI PARA ATUALIZAR TUDO
+         * ============================================================================
+         * Ismaile, este bloco foi feito para você atualizar seus vídeos do YouTube,
+         * arquivos MP3, e-mail e redes sociais sem precisar mexer no HTML ou no design.
+         *
+         * DICA PARA YOUTUBE:
+         * Você pode colar apenas o ID do vídeo (ex: "dQw4w9WgXcQ")
+         * OU o link completo (ex: "https://youtu.be/dQw4w9WgXcQ").
+         *
+         * DICA PARA ÁUDIO (MP3 / WAV / OGG):
+         * Cole o link direto do arquivo hospedado (ex: GitHub, Cloudflare R2, Dropbox com ?raw=1).
+         * Enquanto estiver vazio (""), o player reproduz uma prévia sonora de estúdio sintetizada
+         * para que a página já funcione de forma interativa!
+         */
+        const SITE_CONFIG = {
+            // Contatos e Redes Sociais
+            contact: {
+                whatsappUrl: "https://wa.me/5551935017112",
+                whatsappDisplay: "(51) 93501-7112",
+                instagramUrl: "https://www.instagram.com/ismaile_sound_designer/",
+                instagramDisplay: "@ismaile_sound_designer",
+                // Substitua pelo seu e-mail profissional real:
+                email: "contato@ismailesounddesign.com",
+                // Quando criar/quiser vincular seus links, cole as URLs completas abaixo (ex: "https://youtube.com/@seucanal"):
+                youtubeUrl: "",
+                youtubeDisplay: "YouTube — Em breve",
+                linkedinUrl: "",
+                linkedinDisplay: "LinkedIn — Em breve",
+                itchioUrl: "",
+                itchioDisplay: "Itch.io — Game Jams"
+            },
+
+            // Demo Reel Principal (Exibido em destaque no topo da página)
+            demoReel: {
+                // Cole o ID ou URL do YouTube do seu Demo Reel aqui quando estiver pronto:
+                youtubeUrlOrId: "",
+                duration: "01:15",
+                titlePT: "Demo Reel 2026 — Espaço Pronto para Incorporar (YouTube / Vimeo)",
+                titleEN: "Demo Reel 2026 — Ready to Embed (YouTube / Vimeo)",
+                subtitlePT: "Cole o link do seu vídeo no campo SITE_CONFIG.demoReel.youtubeUrlOrId para ativar o player automaticamente.",
+                subtitleEN: "Paste your video link in SITE_CONFIG.demoReel.youtubeUrlOrId to activate the player automatically."
+            }
+        };
+
+        /**
+         * ============================================================================
+         * 🎮 PROJETOS DE GAME AUDIO (4 Cards Estruturados)
+         * Categorias válidas: "redesign" | "sfx" | "music"
+         * ============================================================================
+         */
+        const PORTFOLIO_DATA = [
+            {
+                id: "proj-combate",
+                category: "redesign",
+                categoryLabelPT: "Audio Redesign",
+                categoryLabelEN: "Audio Redesign",
+                titlePT: "Cena de Combate & Ação — Audio Redesign",
+                titleEN: "Combat & Action Scene — Audio Redesign",
+                descriptionPT: "Recriação completa do design sonoro de uma cena de combate: impactos físicos em camadas, movimentos de armas, respiração, ambiência tensa e mixagem cinematográfica.",
+                descriptionEN: "Complete sound design overhaul of a combat sequence: layered physical impacts, weapon swooshes, character foley, tense ambience, and cinematic mixing.",
+                tags: ["SFX", "Ambience", "Mixagem"],
+                duration: "00:45",
+                accent: "cyan",
+                // Cole o link/ID do YouTube ou URL de MP3 aqui quando subir o trabalho:
+                youtubeUrlOrId: "",
+                audioUrl: ""
+            },
+            {
+                id: "proj-foley-ui",
+                category: "sfx",
+                categoryLabelPT: "SFX & Foley",
+                categoryLabelEN: "SFX & Foley",
+                titlePT: "Foley Orgânico & Design de Interface (UI)",
+                titleEN: "Organic Foley & UI Sound Design",
+                descriptionPT: "Gravação de objetos reais transformados em sons de inventário, passos em diferentes superfícies e feedback tátil de menus (cliques, confirmações e alertas).",
+                descriptionEN: "Real-world recordings transformed into inventory audio, multi-surface footsteps, and tactile UI feedback (clicks, confirmations, and notifications).",
+                tags: ["Foley", "UI/UX", "Síntese"],
+                duration: "00:38",
+                accent: "purple",
+                youtubeUrlOrId: "",
+                audioUrl: ""
+            },
+            {
+                id: "proj-trilha-interativa",
+                category: "music",
+                categoryLabelPT: "Trilha Sonora",
+                categoryLabelEN: "Music Composition",
+                titlePT: "Música Interativa & Exploração",
+                titleEN: "Interactive Music & Exploration",
+                descriptionPT: "Composição original estruturada em camadas adaptativas: transição fluida entre atmosfera calma de exploração e intensidade rítmica de perigo sem cortes abruptos.",
+                descriptionEN: "Original composition built with vertical adaptive layers: seamless transition from calm exploration ambience to rhythmic danger intensity with smooth looping.",
+                tags: ["Composição", "Áudio Adaptativo", "Loop"],
+                duration: "01:40",
+                accent: "cyan",
+                youtubeUrlOrId: "",
+                audioUrl: ""
+            },
+            {
+                id: "proj-game-jam",
+                category: "redesign",
+                categoryLabelPT: "Audio Redesign",
+                categoryLabelEN: "Audio Redesign",
+                titlePT: "Protótipo de Game Jam — Implementação",
+                titleEN: "Game Jam Prototype — Audio Implementation",
+                descriptionPT: "Criação de bancos sonoros, parâmetros de randomização de pitch/volume no FMOD Studio e integração prática com eventos de gameplay dentro da Godot Engine.",
+                descriptionEN: "Sound bank creation, pitch/volume randomization parameters in FMOD Studio, and hands-on event integration with gameplay triggers inside Godot Engine.",
+                tags: ["FMOD", "Godot", "Integração"],
+                duration: "01:05",
+                accent: "purple",
+                youtubeUrlOrId: "",
+                audioUrl: ""
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * 🎙️ ÁUDIO COMERCIAL (Jingles & Locuções — 2 Slots Prontos em Cada Categoria)
+         * ============================================================================
+         */
+        const COMMERCIAL_AUDIO_DATA = {
+            jingles: [
+                {
+                    id: "comm-jingle-1",
+                    titlePT: "Jingle Comercial — Varejo & Marca (Slot 01)",
+                    titleEN: "Commercial Jingle — Retail & Brand (Slot 01)",
+                    metaPT: "Produção Musical • Mix & Master",
+                    metaEN: "Music Production • Mix & Master",
+                    duration: "00:30",
+                    audioUrl: "" // Cole aqui o link direto do MP3
+                },
+                {
+                    id: "comm-jingle-2",
+                    titlePT: "Trilha Publicitária & Assinatura Sonora (Slot 02)",
+                    titleEN: "Advertising Track & Sonic Branding (Slot 02)",
+                    metaPT: "Identidade Sonora • 30s",
+                    metaEN: "Sonic Identity • 30s",
+                    duration: "00:30",
+                    audioUrl: "" // Cole aqui o link direto do MP3
+                }
+            ],
+            voiceover: [
+                {
+                    id: "comm-vo-1",
+                    titlePT: "Locução Comercial — Estilo Dinâmico / Varejo (Slot 01)",
+                    titleEN: "Commercial Voiceover — Energetic / Retail (Slot 01)",
+                    metaPT: "Voz & Tratamento de Estúdio",
+                    metaEN: "Voice & Studio Processing",
+                    duration: "00:25",
+                    audioUrl: "" // Cole aqui o link direto do MP3
+                },
+                {
+                    id: "comm-vo-2",
+                    titlePT: "Vinheta & Chamada Institucional (Slot 02)",
+                    titleEN: "Station ID & Corporate Narration (Slot 02)",
+                    metaPT: "Narração • SFX de Transição",
+                    metaEN: "Narration • Transition SFX",
+                    duration: "00:20",
+                    audioUrl: "" // Cole aqui o link direto do MP3
+                }
+            ]
+        };
+
+        /**
+         * ============================================================================
+         * 🌐 DICIONÁRIO BILÍNGUE (PORTUGUÊS / INGLÊS)
+         * ============================================================================
+         */
+        const TRANSLATIONS = {
+            pt: {
+                nav_home: "Início",
+                nav_portfolio: "Game Audio",
+                nav_workflow: "Workflow",
+                nav_commercial: "Áudio Comercial",
+                nav_about: "Sobre",
+                nav_contact: "Contato",
+                hero_status: "Disponível para projetos indie & Game Jams",
+                hero_subtitle: "Game Sound Designer & Compositor Musical",
+                hero_tagline: "Dando vida a mundos digitais através de efeitos sonoros (SFX) imersivos, foley orgânico, trilhas interativas e implementação técnica de áudio para jogos.",
+                hero_cta_reel: "Assistir Demo Reel",
+                hero_cta_contact: "Falar no WhatsApp",
+                reel_badge: "GAME AUDIO DEMO REEL",
+                reel_btn_preview: "Testar Prévia de Estúdio",
+                reel_btn_stop: "Parar Prévia",
+                portfolio_title: "Game Audio & Redesigns",
+                portfolio_desc: "Projetos selecionados de design sonoro, foley, composição musical e implementação interativa para jogos digitais.",
+                filter_all: "Todos",
+                filter_redesign: "Audio Redesign",
+                filter_sfx: "SFX & Foley",
+                filter_music: "Trilha Sonora",
+                card_cta: "Ver Projeto / Ouvir Demo",
+                workflow_title: "Workflow Técnico & Ferramentas",
+                workflow_desc: "Do conceito sonoro à implementação na engine: um fluxo pensado para facilitar a vida de desenvolvedores indie e estúdios.",
+                wf_1_title: "Sound Design & Foley",
+                wf_1_desc: "Gravação orgânica, síntese criativa, camadas de impacto (SFX) e ambiências imersivas sob medida para cada cena.",
+                wf_2_title: "Composição Musical",
+                wf_2_desc: "Trilhas originais, temas emocionais memoráveis, loops sem cortes e camadas verticais que acompanham a narrativa.",
+                wf_3_title: "Áudio Interativo",
+                wf_3_desc: "Criação de eventos dinâmicos em FMOD Studio, transições adaptativas, randomização e parâmetros em tempo real.",
+                wf_4_title: "Integração & Tech",
+                wf_4_desc: "Produção no Ableton Live, integração prática em Godot Engine, otimização de assets (.ogg/.wav) e organização de pipeline.",
+                commercial_title: "Áudio Comercial & Voz — Jingles e Locuções",
+                commercial_desc: "Além de projetos para games, sigo atendendo marcas, produtoras e anunciantes com produção de jingles, vinhetas e locuções comerciais com acabamento de estúdio.",
+                comm_jingles_title: "Jingles Comerciais",
+                comm_jingles_sub: "Identidade sonora & trilhas publicitárias",
+                comm_vo_title: "Locuções & Vinhetas",
+                comm_vo_sub: "Voz comercial, varejo, institucional & chamadas",
+                about_role: "Sound Designer & Composer",
+                spec_daw: "DAW Principal",
+                spec_middleware: "Middleware",
+                spec_engine: "Engine & Código",
+                spec_delivery: "Padrão de Entrega",
+                about_title: "Onde a sensibilidade musical encontra a lógica da programação.",
+                about_p1: "Sou Ismaile Alans, músico, produtor de áudio e Sound Designer dedicado ao universo de jogos digitais. Minha trajetória começou na produção musical e no áudio comercial, e hoje concentro minha energia e estudos contínuos em Game Audio — criando efeitos sonoros originais, ambiências ricas e trilhas interativas que dão peso, ritmo e identidade a cada jogada.",
+                about_p2: "Meu grande diferencial para equipes de desenvolvimento é unir o ouvido criativo a uma base técnica sólida em tecnologia e programação. Por compreender como funcionam motores de jogo, estados, gatilhos e otimização de memória, não entrego apenas arquivos soltos: penso no som como parte viva do gameplay, reduzindo atritos na integração e economizando horas valiosas do time dev.",
+                about_p3: "Se você está construindo um jogo indie, montando equipe para uma Game Jam ou precisa elevar o nível de imersão do seu projeto, vamos conversar.",
+                contact_title: "Vamos dar voz e impacto ao seu jogo?",
+                contact_desc: "Aberto a novos projetos indie, freelas de Sound Design, trilhas originais, Game Jams e produções comerciais.",
+                contact_email_label: "E-mail (clique para copiar)",
+                slot_ready_badge: "PRONTO PARA ÁUDIO",
+                modal_placeholder_title: "Slot Pronto para Vídeo ou Áudio",
+                modal_placeholder_desc: "Quando este trabalho estiver pronto, basta colar o link do YouTube ou do arquivo MP3 no objeto PORTFOLIO_DATA no topo do código.",
+                modal_test_audio: "Ouvir Prévia Sintetizada de Demonstração",
+                toast_email_copied: "E-mail copiado para a área de transferência!",
+                toast_social_pending: "Link ainda não configurado. Adicione sua URL em SITE_CONFIG.contact."
+            },
+            en: {
+                nav_home: "Home",
+                nav_portfolio: "Game Audio",
+                nav_workflow: "Workflow",
+                nav_commercial: "Commercial Audio",
+                nav_about: "About",
+                nav_contact: "Contact",
+                hero_status: "Available for Indie Games & Game Jams",
+                hero_subtitle: "Game Sound Designer & Music Composer",
+                hero_tagline: "Bringing digital worlds to life through immersive sound effects (SFX), organic foley, interactive music, and technical audio implementation.",
+                hero_cta_reel: "Watch Demo Reel",
+                hero_cta_contact: "Chat on WhatsApp",
+                reel_badge: "GAME AUDIO DEMO REEL",
+                reel_btn_preview: "Play Studio Preview",
+                reel_btn_stop: "Stop Preview",
+                portfolio_title: "Game Audio & Redesigns",
+                portfolio_desc: "Selected sound design, foley, original composition, and interactive audio implementation works for games.",
+                filter_all: "All",
+                filter_redesign: "Audio Redesign",
+                filter_sfx: "SFX & Foley",
+                filter_music: "Music Composition",
+                card_cta: "View Project / Listen",
+                workflow_title: "Technical Workflow & Tools",
+                workflow_desc: "From sonic concept to in-engine implementation: a workflow built to make indie developers' lives easier.",
+                wf_1_title: "Sound Design & Foley",
+                wf_1_desc: "Organic recording, creative synthesis, layered impact SFX, and immersive ambiences tailored to each scene.",
+                wf_2_title: "Music Composition",
+                wf_2_desc: "Original soundtracks, memorable themes, seamless loops, and vertical layers that elevate storytelling.",
+                wf_3_title: "Interactive Audio",
+                wf_3_desc: "Dynamic events in FMOD Studio, adaptive transitions, randomization, and real-time game parameters.",
+                wf_4_title: "Integration & Tech",
+                wf_4_desc: "Ableton Live production, hands-on Godot Engine integration, asset optimization (.ogg/.wav), and clean pipelines.",
+                commercial_title: "Commercial Audio & Voice — Jingles & Voiceovers",
+                commercial_desc: "Alongside game audio, I continue serving brands and agencies with studio-grade commercial jingles, bumpers, and voiceovers.",
+                comm_jingles_title: "Commercial Jingles",
+                comm_jingles_sub: "Sonic branding & advertising music",
+                comm_vo_title: "Voiceovers & Bumpers",
+                comm_vo_sub: "Commercial voice, retail, corporate & promos",
+                about_role: "Sound Designer & Composer",
+                spec_daw: "Main DAW",
+                spec_middleware: "Middleware",
+                spec_engine: "Engine & Code",
+                spec_delivery: "Delivery Spec",
+                about_title: "Where musicality meets programming logic.",
+                about_p1: "I'm Ismaile Alans, a musician, audio producer, and Sound Designer focused on video games. My background started in music production and commercial audio, and today I focus my craft on Game Audio — designing original SFX, rich ambiences, and interactive soundtracks that give weight and identity to gameplay.",
+                about_p2: "My edge for game development teams is bridging creative ears with a solid background in technology and programming. Because I understand game engines, states, triggers, and memory budgets, I don't just hand over raw .wav files — I design audio as a living part of the game, saving valuable developer time.",
+                about_p3: "If you're building an indie game, forming a Game Jam team, or looking to elevate your project's immersion, let's talk.",
+                contact_title: "Ready to bring impact and immersion to your game?",
+                contact_desc: "Open for indie projects, freelance Sound Design, original music, Game Jams, and commercial audio.",
+                contact_email_label: "Email (click to copy)",
+                slot_ready_badge: "READY FOR AUDIO",
+                modal_placeholder_title: "Ready for Your Video or Audio",
+                modal_placeholder_desc: "Once this project is ready, simply paste the YouTube URL or MP3 link inside PORTFOLIO_DATA at the top of the script.",
+                modal_test_audio: "Play Synthesized Studio Preview",
+                toast_email_copied: "Email copied to clipboard!",
+                toast_social_pending: "Link not set yet. Add your URL inside SITE_CONFIG.contact."
+            }
+        };
+
+        // ==================== ESTADO DA APLICAÇÃO ====================
+        let currentLang = 'pt';
+        let currentFilter = 'all';
+        let activeAudioPlayer = {
+            id: null,
+            type: null, // 'html5' | 'synth'
+            audioEl: null,
+            timerId: null,
+            elapsed: 0,
+            duration: 12,
+            synthSequence: null,
+            synthObj: null
+        };
+
+        // ==================== UTILITÁRIOS ====================
+
+        /**
+         * Extrai o ID de um vídeo do YouTube a partir de URL completa ou ID puro
+         */
+        function extractYouTubeId(input) {
+            if (!input || typeof input !== 'string') return null;
+            const trimmed = input.trim();
+            if (!trimmed) return null;
+            // Se já for um ID de 11 caracteres
+            if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+            const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return match ? match[1] : null;
+        }
+
+        /**
+         * Formata segundos em mm:ss
+         */
+        function formatSeconds(sec) {
+            const safe = Math.max(0, Math.floor(sec || 0));
+            const m = String(Math.floor(safe / 60)).padStart(2, '0');
+            const s = String(safe % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        /**
+         * Exibe notificação Toast suave na tela (sem alert())
+         */
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastText = document.getElementById('toastMessage');
+            if (!toast || !toastText) return;
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3400);
+        }
+
+        /**
+         * Copia texto para a área de transferência com compatibilidade em iFrame
+         */
+        function copyToClipboard(text) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                return true;
+            } catch (err) {
+                console.error('Erro ao copiar texto:', err);
+                return false;
+            }
+        }
+
+        // ==================== MOTOR DE ÁUDIO (HTML5 + PRÉVIA SINTETIZADA TONE.JS) ====================
+
+        /**
+         * Interrompe qualquer áudio ou prévia sintetizada em reprodução
+         */
+        function stopAllAudio() {
+            try {
+                if (activeAudioPlayer.audioEl) {
+                    activeAudioPlayer.audioEl.pause();
+                    activeAudioPlayer.audioEl.currentTime = 0;
+                    activeAudioPlayer.audioEl = null;
+                }
+                if (activeAudioPlayer.timerId) {
+                    clearInterval(activeAudioPlayer.timerId);
+                    activeAudioPlayer.timerId = null;
+                }
+                if (activeAudioPlayer.synthSequence) {
+                    activeAudioPlayer.synthSequence.stop();
+                    activeAudioPlayer.synthSequence.dispose();
+                    activeAudioPlayer.synthSequence = null;
+                }
+                if (activeAudioPlayer.synthObj) {
+                    activeAudioPlayer.synthObj.dispose();
+                    activeAudioPlayer.synthObj = null;
+                }
+                if (typeof Tone !== 'undefined' && Tone.Transport) {
+                    Tone.Transport.stop();
+                }
+            } catch (err) {
+                console.warn('Aviso ao encerrar áudio:', err);
+            }
+
+            const prevId = activeAudioPlayer.id;
+            activeAudioPlayer.id = null;
+            activeAudioPlayer.type = null;
+            activeAudioPlayer.elapsed = 0;
+
+            if (prevId) {
+                updatePlayerVisualState(prevId, false, 0, activeAudioPlayer.duration);
+            }
+            updateReelPreviewButton(false);
+        }
+
+        /**
+         * Atualiza estado visual (ícone Play/Pause, barra de progresso, tempo) de um slot de áudio
+         */
+        function updatePlayerVisualState(slotId, isPlaying, elapsed, total) {
+            const playIcon = document.getElementById(`play-icon-${slotId}`);
+            const pauseIcon = document.getElementById(`pause-icon-${slotId}`);
+            const progressEl = document.getElementById(`progress-${slotId}`);
+            const timeEl = document.getElementById(`time-${slotId}`);
+
+            if (playIcon && pauseIcon) {
+                playIcon.classList.toggle('hidden', isPlaying);
+                pauseIcon.classList.toggle('hidden', !isPlaying);
+            }
+            if (progressEl) {
+                const pct = total > 0 ? Math.min(100, (elapsed / total) * 100) : 0;
+                progressEl.style.width = `${pct}%`;
+            }
+            if (timeEl) {
+                timeEl.textContent = `${formatSeconds(elapsed)} / ${formatSeconds(total)}`;
+            }
+        }
+
+        /**
+         * Reproduz um arquivo MP3 real (se configurado) ou uma prévia sonora cinematográfica via Tone.js
+         */
+        async function toggleAudioSlot(slotId, audioUrl, styleProfile = 'ambient') {
+            // Se clicar no mesmo player já ativo, pausa/para
+            if (activeAudioPlayer.id === slotId) {
+                stopAllAudio();
+                return;
+            }
+
+            // Para qualquer outro player ativo
+            stopAllAudio();
+
+            // Caso o usuário já tenha colado um link de MP3 real
+            if (audioUrl && audioUrl.trim() !== '') {
+                try {
+                    const audio = new Audio(audioUrl);
+                    activeAudioPlayer.id = slotId;
+                    activeAudioPlayer.type = 'html5';
+                    activeAudioPlayer.audioEl = audio;
+
+                    audio.addEventListener('loadedmetadata', () => {
+                        activeAudioPlayer.duration = audio.duration || 30;
+                    });
+
+                    audio.addEventListener('timeupdate', () => {
+                        if (activeAudioPlayer.id === slotId) {
+                            updatePlayerVisualState(slotId, true, audio.currentTime, audio.duration || 30);
+                        }
+                    });
+
+                    audio.addEventListener('ended', () => {
+                        stopAllAudio();
+                    });
+
+                    await audio.play();
+                    updatePlayerVisualState(slotId, true, 0, audio.duration || 30);
+                } catch (err) {
+                    console.error('Erro ao reproduzir MP3:', err);
+                    showToast(currentLang === 'pt'
+                        ? 'Não foi possível carregar o link de áudio. Verifique a URL no SITE_CONFIG.'
+                        : 'Could not load audio URL. Check the link in SITE_CONFIG.');
+                    stopAllAudio();
+                }
+                return;
+            }
+
+            // Caso ainda seja um slot de prévia (sem MP3): reproduz demonstração sintetizada via Tone.js
+            try {
+                if (typeof Tone === 'undefined') {
+                    showToast(currentLang === 'pt' ? 'Slot pronto para receber seu arquivo MP3.' : 'Slot ready for your MP3 file.');
+                    return;
+                }
+
+                await Tone.start();
+
+                const demoDuration = 10;
+                activeAudioPlayer.id = slotId;
+                activeAudioPlayer.type = 'synth';
+                activeAudioPlayer.elapsed = 0;
+                activeAudioPlayer.duration = demoDuration;
+
+                // Timbres distintos dependendo da seção (Game Audio, Jingle, Voz/UI)
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: styleProfile === 'jingle' ? 'triangle' : 'sine' },
+                    envelope: { attack: 0.04, decay: 0.25, sustain: 0.25, release: 0.8 }
+                }).toDestination();
+                synth.volume.value = -12;
+
+                const notesByProfile = {
+                    reel: ["C3", "G3", "D#4", "G4", "F4", "D#4", "D4", "G3"],
+                    jingle: ["C4", "E4", "G4", "B4", "A4", "G4", "E4", "C5"],
+                    voice: ["A3", "E4", "A4", "E4", "G3", "D4", "G4", "D4"],
+                    ambient: ["D3", "A3", "F4", "E4", "C4", "A3", "G3", "D4"]
+                };
+
+                const notes = notesByProfile[styleProfile] || notesByProfile.ambient;
+                let step = 0;
+
+                const seq = new Tone.Loop((time) => {
+                    const note = notes[step % notes.length];
+                    synth.triggerAttackRelease(note, "8n", time);
+                    step++;
+                }, "4n").start(0);
+
+                Tone.Transport.bpm.value = styleProfile === 'jingle' ? 116 : 92;
+                Tone.Transport.start();
+
+                activeAudioPlayer.synthObj = synth;
+                activeAudioPlayer.synthSequence = seq;
+
+                if (slotId === 'demo-reel-preview') {
+                    updateReelPreviewButton(true);
+                } else {
+                    updatePlayerVisualState(slotId, true, 0, demoDuration);
+                }
+
+                activeAudioPlayer.timerId = setInterval(() => {
+                    activeAudioPlayer.elapsed += 0.2;
+                    if (slotId !== 'demo-reel-preview') {
+                        updatePlayerVisualState(slotId, true, activeAudioPlayer.elapsed, demoDuration);
+                    }
+                    if (activeAudioPlayer.elapsed >= demoDuration) {
+                        stopAllAudio();
+                    }
+                }, 200);
+
+            } catch (err) {
+                console.warn('AudioContext bloqueado ou indisponível:', err);
+                stopAllAudio();
+            }
+        }
+
+        function updateReelPreviewButton(isPlaying) {
+            const label = document.getElementById('reelPreviewBtnLabel');
+            const eqBars = document.getElementById('reelEqBars');
+            if (label) {
+                label.textContent = isPlaying
+                    ? TRANSLATIONS[currentLang].reel_btn_stop
+                    : TRANSLATIONS[currentLang].reel_btn_preview;
+            }
+            if (eqBars) {
+                eqBars.classList.toggle('opacity-100', isPlaying);
+                eqBars.classList.toggle('opacity-50', !isPlaying);
+            }
+        }
+
+        // ==================== RENDERIZAÇÃO DO DEMO REEL ====================
+
+        function renderDemoReel() {
+            const container = document.getElementById('demoReelContainer');
+            if (!container) return;
+
+            const ytId = extractYouTubeId(SITE_CONFIG.demoReel.youtubeUrlOrId);
+
+            if (ytId) {
+                // Renderiza Embed real do YouTube
+                container.innerHTML = `
+                    <iframe
+                        class="w-full h-full"
+                        src="https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1"
+                        title="Ismaile Alans — Game Audio Demo Reel"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                `;
+            } else {
+                // Renderiza Placeholder Interativo de Estúdio
+                const title = currentLang === 'pt' ? SITE_CONFIG.demoReel.titlePT : SITE_CONFIG.demoReel.titleEN;
+                const subtitle = currentLang === 'pt' ? SITE_CONFIG.demoReel.subtitlePT : SITE_CONFIG.demoReel.subtitleEN;
+                const isPlaying = activeAudioPlayer.id === 'demo-reel-preview';
+                const btnLabel = isPlaying ? TRANSLATIONS[currentLang].reel_btn_stop : TRANSLATIONS[currentLang].reel_btn_preview;
+
+                container.innerHTML = `
+                    <div class="relative w-full h-full flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-gradient-to-br from-[#0D1320] via-[#0A0E17] to-[#131024]">
+                        <!-- Grid sutil de estúdio -->
+                        <div class="absolute inset-0 bg-[radial-gradient(#1F2937_1px,transparent_1px)] [background-size:20px_20px] opacity-30 pointer-events-none"></div>
+
+                        <!-- Barras de Espectro Animadas -->
+                        <div id="reelEqBars" class="relative z-10 flex items-end justify-center gap-1.5 h-12 mb-6 ${isPlaying ? 'opacity-100' : 'opacity-50'} transition-opacity">
+                            <span class="w-1.5 h-full rounded-full bg-studio-cyan origin-bottom animate-eq1"></span>
+                            <span class="w-1.5 h-full rounded-full bg-sky-400 origin-bottom animate-eq2"></span>
+                            <span class="w-1.5 h-full rounded-full bg-studio-purple origin-bottom animate-eq3"></span>
+                            <span class="w-1.5 h-full rounded-full bg-studio-cyan origin-bottom animate-eq4"></span>
+                            <span class="w-1.5 h-full rounded-full bg-studio-purple origin-bottom animate-eq5"></span>
+                            <span class="w-1.5 h-full rounded-full bg-studio-cyan origin-bottom animate-eq2"></span>
+                            <span class="w-1.5 h-full rounded-full bg-sky-400 origin-bottom animate-eq1"></span>
+                            <span class="w-1.5 h-full rounded-full bg-studio-purple origin-bottom animate-eq4"></span>
+                        </div>
+
+                        <!-- Botão Central de Play -->
+                        <button type="button" onclick="toggleAudioSlot('demo-reel-preview', '', 'reel')" class="relative z-10 group flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-studio-cyan/15 hover:bg-studio-cyan/25 border border-studio-cyan/50 text-white font-display font-semibold text-sm sm:text-base transition-all shadow-lg shadow-studio-cyan/15 active:scale-95 cursor-pointer mb-5">
+                            <span class="w-9 h-9 rounded-full bg-studio-cyan text-studio-bg flex items-center justify-center group-hover:scale-105 transition-transform">
+                                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24">
+                                    <polygon points="6,4 20,12 6,20"></polygon>
+                                </svg>
+                            </span>
+                            <span id="reelPreviewBtnLabel">${btnLabel}</span>
+                        </button>
+
+                        <!-- Título e Dica de Integração -->
+                        <h3 class="relative z-10 font-display font-bold text-base sm:text-xl text-white max-w-xl mb-2">
+                            ${title}
+                        </h3>
+                        <p class="relative z-10 font-mono text-[11px] sm:text-xs text-slate-400 max-w-lg leading-relaxed">
+                            ${subtitle}
+                        </p>
+                    </div>
+                `;
+            }
+        }
+
+        function focusDemoReel() {
+            const el = document.getElementById('demoReelSection');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // ==================== RENDERIZAÇÃO DO PORTFÓLIO GAME AUDIO ====================
+
+        function renderPortfolioFilters() {
+            const container = document.getElementById('portfolioFilters');
+            if (!container) return;
+
+            const t = TRANSLATIONS[currentLang];
+            const filters = [
+                { key: 'all', label: t.filter_all },
+                { key: 'redesign', label: t.filter_redesign },
+                { key: 'sfx', label: t.filter_sfx },
+                { key: 'music', label: t.filter_music }
+            ];
+
+            container.innerHTML = filters.map(f => {
+                const active = currentFilter === f.key;
+                const classes = active
+                    ? 'bg-studio-cyan text-studio-bg border-studio-cyan font-bold shadow-md shadow-studio-cyan/20'
+                    : 'bg-studio-card text-slate-300 border-studio-border hover:border-studio-cyan/50 hover:text-white';
+                return `
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="${active}"
+                        onclick="setPortfolioFilter('${f.key}')"
+                        class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer ${classes}">
+                        ${f.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setPortfolioFilter(categoryKey) {
+            currentFilter = categoryKey;
+            renderPortfolioFilters();
+            renderPortfolioGrid();
+        }
+
+        /**
+         * Gera uma ilustração SVG estilizada de forma de onda para cada card de projeto
+         */
+        function buildCardWaveformSVG(accent) {
+            const strokeColor = accent === 'purple' ? '#8B5CF6' : '#00E5FF';
+            const secondaryColor = accent === 'purple' ? '#00E5FF' : '#8B5CF6';
+            return `
+                <svg class="w-full h-full opacity-75 group-hover:opacity-100 transition-opacity" viewBox="0 0 400 180" preserveAspectRatio="none" fill="none">
+                    <defs>
+                        <linearGradient id="grad-${accent}" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.1"/>
+                            <stop offset="50%" stop-color="${strokeColor}" stop-opacity="0.9"/>
+                            <stop offset="100%" stop-color="${secondaryColor}" stop-opacity="0.2"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Linhas de grade sutis -->
+                    <line x1="0" y1="90" x2="400" y2="90" stroke="#1F2937" stroke-width="1" stroke-dasharray="4 4"/>
+                    <!-- Forma de onda superior e inferior -->
+                    <path d="M0 90 Q 30 90, 50 75 T 95 45 T 140 120 T 185 30 T 230 140 T 275 55 T 320 110 T 365 82 L 400 90"
+                          stroke="url(#grad-${accent})" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <path d="M0 90 Q 35 95, 65 105 T 120 65 T 170 135 T 220 50 T 270 125 T 330 78 L 400 90"
+                          stroke="${secondaryColor}" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                </svg>
+            `;
+        }
+
+        function renderPortfolioGrid() {
+            const grid = document.getElementById('portfolioGrid');
+            if (!grid) return;
+
+            const t = TRANSLATIONS[currentLang];
+            const filtered = currentFilter === 'all'
+                ? PORTFOLIO_DATA
+                : PORTFOLIO_DATA.filter(item => item.category === currentFilter);
+
+            grid.innerHTML = filtered.map(item => {
+                const title = currentLang === 'pt' ? item.titlePT : item.titleEN;
+                const desc = currentLang === 'pt' ? item.descriptionPT : item.descriptionEN;
+                const catLabel = currentLang === 'pt' ? item.categoryLabelPT : item.categoryLabelEN;
+                const badgeClass = item.accent === 'purple'
+                    ? 'text-studio-purple bg-studio-purple/10 border-studio-purple/30'
+                    : 'text-studio-cyan bg-studio-cyan/10 border-studio-cyan/30';
+                const hasMedia = Boolean(extractYouTubeId(item.youtubeUrlOrId) || item.audioUrl);
+
+                return `
+                    <article class="group rounded-2xl bg-studio-card border border-studio-border hover:border-studio-cyan/50 overflow-hidden transition-all duration-300 flex flex-col shadow-lg shadow-black/20 hover:-translate-y-1">
+                        <!-- Thumbnail 16:9 com Waveform e Botão de Play -->
+                        <div onclick="openProjectModal('${item.id}')" class="relative aspect-video bg-[#0B0F18] border-b border-studio-border overflow-hidden cursor-pointer flex items-center justify-center">
+                            <div class="absolute inset-0">
+                                ${buildCardWaveformSVG(item.accent)}
+                            </div>
+
+                            <!-- Badge de Categoria no canto superior esquerdo -->
+                            <div class="absolute top-3.5 left-3.5 z-10">
+                                <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg border backdrop-blur-md ${badgeClass}">
+                                    ${catLabel}
+                                </span>
+                            </div>
+
+                            <!-- Duração no canto superior direito -->
+                            <div class="absolute top-3.5 right-3.5 z-10">
+                                <span class="font-mono text-[11px] text-slate-300 bg-black/60 border border-white/10 px-2.5 py-1 rounded-lg backdrop-blur-md">
+                                    ${item.duration}
+                                </span>
+                            </div>
+
+                            <!-- Botão central de Play no Hover -->
+                            <div class="relative z-10 w-14 h-14 rounded-full bg-studio-bg/85 border border-studio-cyan/60 text-studio-cyan flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:bg-studio-cyan group-hover:text-studio-bg transition-all duration-300">
+                                <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24">
+                                    <polygon points="6,4 20,12 6,20"></polygon>
+                                </svg>
+                            </div>
+
+                            ${!hasMedia ? `
+                                <span class="absolute bottom-3 right-3 z-10 font-mono text-[10px] tracking-wider text-slate-400 bg-black/50 px-2 py-0.5 rounded border border-white/10">
+                                    ${t.slot_ready_badge}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Corpo do Card -->
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-studio-cyan transition-colors">
+                                ${title}
+                            </h3>
+                            <p class="text-sm text-slate-400 leading-relaxed mb-5 flex-1">
+                                ${desc}
+                            </p>
+
+                            <!-- Tags Técnicas -->
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                ${item.tags.map(tag => `
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                                        #${tag}
+                                    </span>
+                                `).join('')}
+                            </div>
+
+                            <!-- Botão de Ação -->
+                            <button type="button" onclick="openProjectModal('${item.id}')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-studio-cyan hover:text-studio-bg border border-studio-border hover:border-studio-cyan text-sm font-display font-semibold text-white transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <span>${t.card_cta}</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==================== MODAL DE PROJETO ====================
+
+        function openProjectModal(projectId) {
+            const item = PORTFOLIO_DATA.find(p => p.id === projectId);
+            if (!item) return;
+
+            stopAllAudio();
+
+            const modal = document.getElementById('projectModal');
+            const titleEl = document.getElementById('modalTitle');
+            const catEl = document.getElementById('modalCategory');
+            const descEl = document.getElementById('modalDescription');
+            const tagsEl = document.getElementById('modalTags');
+            const mediaEl = document.getElementById('modalMediaContainer');
+            const t = TRANSLATIONS[currentLang];
+
+            titleEl.textContent = currentLang === 'pt' ? item.titlePT : item.titleEN;
+            catEl.textContent = currentLang === 'pt' ? item.categoryLabelPT : item.categoryLabelEN;
+            descEl.textContent = currentLang === 'pt' ? item.descriptionPT : item.descriptionEN;
+            tagsEl.innerHTML = item.tags.map(tag => `
+                <span class="font-mono text-xs px-3 py-1 rounded-lg bg-studio-cyan/10 text-studio-cyan border border-studio-cyan/25">
+                    #${tag}
+                </span>
+            `).join('');
+
+            const ytId = extractYouTubeId(item.youtubeUrlOrId);
+
+            if (ytId) {
+                // Exibe vídeo do YouTube incorporado
+                mediaEl.innerHTML = `
+                    <div class="aspect-video w-full">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0"
+                            title="${titleEl.textContent}"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                `;
+            } else if (item.audioUrl && item.audioUrl.trim() !== '') {
+                // Exibe player de áudio customizado para o MP3 vinculado
+                mediaEl.innerHTML = buildCustomAudioPlayerHTML({
+                    id: `modal-${item.id}`,
+                    title: titleEl.textContent,
+                    meta: item.tags.join(' • '),
+                    duration: item.duration,
+                    audioUrl: item.audioUrl,
+                    profile: 'ambient'
+                });
+            } else {
+                // Exibe estado pronto + botão de prévia sonora interativa
+                mediaEl.innerHTML = `
+                    <div class="p-6 sm:p-8 text-center bg-gradient-to-br from-[#0D1320] to-[#121022]">
+                        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-studio-cyan/10 border border-studio-cyan/30 text-studio-cyan mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-white mb-2">${t.modal_placeholder_title}</h4>
+                        <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-6">${t.modal_placeholder_desc}</p>
+                        <div class="max-w-md mx-auto text-left">
+                            ${buildCustomAudioPlayerHTML({
+                                id: `modal-demo-${item.id}`,
+                                title: t.modal_test_audio,
+                                meta: "Studio Synth Preview • 48kHz",
+                                duration: "00:10",
+                                audioUrl: "",
+                                profile: item.category === 'music' ? 'jingle' : 'ambient'
+                            })}
+                        </div>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeProjectModal() {
+            stopAllAudio();
+            const modal = document.getElementById('projectModal');
+            const mediaEl = document.getElementById('modalMediaContainer');
+            if (mediaEl) mediaEl.innerHTML = ''; // Para o iframe do YouTube imediatamente
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // ==================== RENDERIZAÇÃO DE ÁUDIO COMERCIAL ====================
+
+        function buildCustomAudioPlayerHTML({ id, title, meta, duration, audioUrl, profile }) {
+            const safeUrl = (audioUrl || '').replace(/'/g, "\\'");
+            return `
+                <div class="p-4 rounded-xl bg-[#0D111A] border border-studio-border hover:border-studio-cyan/40 transition-colors">
+                    <div class="flex items-center gap-3.5">
+                        <!-- Botão Play/Pause -->
+                        <button type="button" onclick="toggleAudioSlot('${id}', '${safeUrl}', '${profile}')" aria-label="Reproduzir ou Pausar ${title}" class="w-11 h-11 rounded-xl bg-studio-cyan/15 hover:bg-studio-cyan text-studio-cyan hover:text-studio-bg border border-studio-cyan/40 flex items-center justify-center shrink-0 transition-all cursor-pointer active:scale-95">
+                            <svg id="play-icon-${id}" class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                                <polygon points="6,4 20,12 6,20"></polygon>
+                            </svg>
+                            <svg id="pause-icon-${id}" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24">
+                                <rect x="6" y="4" width="4" height="16"></rect>
+                                <rect x="14" y="4" width="4" height="16"></rect>
+                            </svg>
+                        </button>
+
+                        <!-- Informações + Barra de Progresso -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-display font-semibold text-sm text-white truncate">${title}</h4>
+                                <span id="time-${id}" class="font-mono text-[11px] text-slate-400 shrink-0">00:00 / ${duration}</span>
+                            </div>
+                            <p class="font-mono text-[11px] text-slate-500 truncate mb-2.5">${meta}</p>
+
+                            <!-- Barra de Progresso -->
+                            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                                <div id="progress-${id}" class="h-full w-0 rounded-full bg-gradient-to-r from-studio-cyan to-studio-purple transition-all duration-150"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCommercialAudio() {
+            const jinglesContainer = document.getElementById('jinglesAudioList');
+            const voContainer = document.getElementById('voiceoverAudioList');
+
+            if (jinglesContainer) {
+                jinglesContainer.innerHTML = COMMERCIAL_AUDIO_DATA.jingles.map(track => buildCustomAudioPlayerHTML({
+                    id: track.id,
+                    title: currentLang === 'pt' ? track.titlePT : track.titleEN,
+                    meta: currentLang === 'pt' ? track.metaPT : track.metaEN,
+                    duration: track.duration,
+                    audioUrl: track.audioUrl,
+                    profile: 'jingle'
+                })).join('');
+            }
+
+            if (voContainer) {
+                voContainer.innerHTML = COMMERCIAL_AUDIO_DATA.voiceover.map(track => buildCustomAudioPlayerHTML({
+                    id: track.id,
+                    title: currentLang === 'pt' ? track.titlePT : track.titleEN,
+                    meta: currentLang === 'pt' ? track.metaPT : track.metaEN,
+                    duration: track.duration,
+                    audioUrl: track.audioUrl,
+                    profile: 'voice'
+                })).join('');
+            }
+        }
+
+        // ==================== CONTATOS & LINKS ====================
+
+        function applyContactConfig() {
+            const c = SITE_CONFIG.contact;
+
+            const heroWa = document.getElementById('heroWhatsappLink');
+            const contactWa = document.getElementById('contactWhatsapp');
+            const contactWaText = document.getElementById('contactWhatsappText');
+            if (heroWa) heroWa.href = c.whatsappUrl;
+            if (contactWa) contactWa.href = c.whatsappUrl;
+            if (contactWaText) contactWaText.textContent = c.whatsappDisplay;
+
+            const contactIg = document.getElementById('contactInstagram');
+            const contactIgText = document.getElementById('contactInstagramText');
+            if (contactIg) contactIg.href = c.instagramUrl;
+            if (contactIgText) contactIgText.textContent = c.instagramDisplay;
+
+            const emailText = document.getElementById('contactEmailText');
+            if (emailText) emailText.textContent = c.email;
+
+            // Redes opcionais (YouTube, LinkedIn, Itch.io)
+            const optionalLinks = [
+                { elId: 'contactYoutube', textId: 'contactYoutubeText', url: c.youtubeUrl, label: c.youtubeDisplay },
+                { elId: 'contactLinkedin', textId: 'contactLinkedinText', url: c.linkedinUrl, label: c.linkedinDisplay },
+                { elId: 'contactItchio', textId: 'contactItchioText', url: c.itchioUrl, label: c.itchioDisplay }
+            ];
+
+            optionalLinks.forEach(item => {
+                const el = document.getElementById(item.elId);
+                const txt = document.getElementById(item.textId);
+                if (txt) txt.textContent = item.label;
+                if (el && item.url && item.url.trim() !== '') {
+                    el.href = item.url;
+                    el.target = '_blank';
+                    el.rel = 'noopener noreferrer';
+                }
+            });
+        }
+
+        function handleEmailClick() {
+            const email = SITE_CONFIG.contact.email;
+            if (copyToClipboard(email)) {
+                showToast(`${TRANSLATIONS[currentLang].toast_email_copied} (${email})`);
+            }
+        }
+
+        function handleOptionalSocialClick(event, key) {
+            const map = {
+                youtube: SITE_CONFIG.contact.youtubeUrl,
+                linkedin: SITE_CONFIG.contact.linkedinUrl,
+                itchio: SITE_CONFIG.contact.itchioUrl
+            };
+            const url = map[key];
+            if (!url || url.trim() === '') {
+                event.preventDefault();
+                showToast(TRANSLATIONS[currentLang].toast_social_pending);
+                return false;
+            }
+            return true;
+        }
+
+        // ==================== TROCA DE IDIOMA (PT / EN) ====================
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+
+            const dict = TRANSLATIONS[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Atualiza visual dos badges PT / EN
+            const ptBadge = document.getElementById('langPtBadge');
+            const enBadge = document.getElementById('langEnBadge');
+            if (ptBadge && enBadge) {
+                ptBadge.className = lang === 'pt' ? 'text-studio-cyan' : 'text-slate-500';
+                enBadge.className = lang === 'en' ? 'text-studio-cyan' : 'text-slate-500';
+            }
+
+            // Re-renderiza blocos dinâmicos com o idioma atualizado
+            renderDemoReel();
+            renderPortfolioFilters();
+            renderPortfolioGrid();
+            renderCommercialAudio();
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'pt' ? 'en' : 'pt');
+        }
+
+        // ==================== MENU MOBILE ====================
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            const openIcon = document.getElementById('menuIconOpen');
+            const closeIcon = document.getElementById('menuIconClose');
+
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isHidden);
+            openIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+            btn.setAttribute('aria-expanded', String(isHidden));
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('mobileMenuBtn');
+            const openIcon = document.getElementById('menuIconOpen');
+            const closeIcon = document.getElementById('menuIconClose');
+
+            menu.classList.add('hidden');
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
+        // ==================== CANVAS INTERATIVO DE ONDAS SONORAS (HERO) ====================
+
+        function initHeroWaveformCanvas() {
+            const canvas = document.getElementById('heroWaveformCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            let phase = 0;
+            let pointerEnergy = 0.5;
+
+            function resizeCanvas() {
+                const parent = canvas.parentElement;
+                if (!parent) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = parent.clientWidth;
+                height = parent.clientHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Interação sutil com mouse/toque na intensidade da onda
+            window.addEventListener('mousemove', (e) => {
+                if (height > 0) {
+                    const normalizedY = 1 - Math.min(1, e.clientY / window.innerHeight);
+                    pointerEnergy = 0.4 + normalizedY * 0.6;
+                }
+            }, { passive: true });
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                const centerY = height * 0.36;
+                const waves = [
+                    { amp: 24 * pointerEnergy, freq: 0.0045, speed: 0.018, color: 'rgba(0, 229, 255, 0.22)', lineW: 2 },
+                    { amp: 18 * pointerEnergy, freq: 0.0072, speed: -0.013, color: 'rgba(139, 92, 246, 0.20)', lineW: 1.5 },
+                    { amp: 12 * pointerEnergy, freq: 0.0110, speed: 0.024, color: 'rgba(0, 229, 255, 0.12)', lineW: 1 }
+                ];
+
+                // Desenha barras sutis de equalizador ao fundo
+                const barCount = width < 640 ? 28 : 56;
+                const barSpacing = width / barCount;
+                for (let i = 0; i < barCount; i++) {
+                    const x = i * barSpacing + barSpacing * 0.5;
+                    const env = Math.sin((i / barCount) * Math.PI); // suaviza nas bordas
+                    const barHeight = (Math.sin(phase * 1.4 + i * 0.45) * 0.5 + 0.5) * 44 * env * pointerEnergy + 4;
+                    ctx.fillStyle = i % 3 === 0 ? 'rgba(139, 92, 246, 0.09)' : 'rgba(0, 229, 255, 0.08)';
+                    ctx.fillRect(x - 1.5, centerY - barHeight / 2, 3, barHeight);
+                }
+
+                // Desenha as 3 ondas senoidais fluidas
+                waves.forEach(w => {
+                    ctx.beginPath();
+                    ctx.strokeStyle = w.color;
+                    ctx.lineWidth = w.lineW;
+
+                    for (let x = 0; x <= width; x += 6) {
+                        const envelope = Math.sin((x / width) * Math.PI);
+                        const y = centerY + Math.sin(x * w.freq + phase * (w.speed * 50)) * w.amp * envelope;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                });
+
+                phase += 0.015;
+                requestAnimationFrame(draw);
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        // ==================== INICIALIZAÇÃO ====================
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeMobileMenu();
+            }
+        });
+
+        // Fecha modal ao clicar fora da caixa interna
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') {
+                closeProjectModal();
+            }
+        });
+
+        window.onload = function () {
+            applyContactConfig();
+            applyLanguage('pt');
+            initHeroWaveformCanvas();
+        };
+    </script>
+</body>
+</html>
