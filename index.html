@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ismaile Alans | Game Sound Designer & Music Composer — SMY GAME SOUND</title>
-  <meta name="description" content="Portfólio interativo de Game Audio, Trilhas Adaptativas, Sound Design e Implementação em FMOD/Godot por Ismaile Alans (SMY GAME SOUND)." />
+  <title>Ismaile Alans | Game Audio & Music Composer — SMY GAME SOUND</title>
+  <meta name="description" content="Portfólio interativo jogável de Game Audio, Composição Musical e Sound Design em Ableton Live e FMOD Studio por Ismaile Alans." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -17,13 +17,6 @@
             sans: ['Inter', 'sans-serif'],
             display: ['Space Grotesk', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            bg: '#09090b',
-            surface: '#121216',
-            border: '#27272a',
-            accent: '#10b981',
-            accentBlue: '#3b82f6'
           }
         }
       }
@@ -33,755 +26,512 @@
     body {
       background-color: #09090b;
       color: #f4f4f5;
+      margin: 0;
       overflow-x: hidden;
     }
-    .daw-grid {
-      background-size: 48px 28px;
+
+    /* Animação do personagem caminhando */
+    @keyframes walkBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-6px) rotate(-3deg); }
+      75% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .is-walking {
+      animation: walkBob 0.32s infinite ease-in-out;
+    }
+
+    @keyframes floatBubble {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { transform: translateY(-140px) scale(1.2); opacity: 0; }
+    }
+    .bubble {
+      animation: floatBubble 4s infinite ease-in;
+    }
+
+    /* Grade sutil estilo DAW / Cenário */
+    .stage-grid {
+      background-size: 60px 60px;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    }
-    .midi-note {
-      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .midi-note.active {
-      background-color: #10b981;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
-      border-color: #6ee7b7;
-      transform: scaleX(1.03);
-    }
-    .phrase-card {
-      opacity: 0.22;
-      transform: translateY(16px);
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .phrase-card.unlocked {
-      opacity: 1;
-      transform: translateY(0);
-      border-color: rgba(16, 185, 129, 0.45);
     }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- CONFIGURAÇÃO CENTRAL DO PORTFÓLIO -->
-  <script>
-    const SITE_CONFIG = {
-      whatsappUrl: "https://wa.me/5551935017112?text=Ol%C3%A1%20Ismaile!%20Vi%20seu%20portf%C3%B3lio%20de%20Game%20Audio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.",
-      whatsappDisplay: "(51) 93501-7112",
-      instagramUrl: "https://www.instagram.com/ismaile_sound_designer/",
-      instagramHandle: "@ismaile_sound_designer",
-      email: "ismailealans@gmail.com",
-
-      demos: [
-        {
-          id: "kitten-stage-1",
-          youtubeId: "j7hpnE6JPMM",
-          youtubeWatchUrl: "https://youtu.be/j7hpnE6JPMM",
-          category: {
-            pt: "GAME OST • LO-FI / PLATAFORMA",
-            en: "GAME OST • LO-FI / PLATFORMER"
-          },
-          title: {
-            pt: "Kitten Stage 1 — Tema Lo-Fi",
-            en: "Kitten Stage 1 — Lo-Fi Theme"
-          },
-          description: {
-            pt: "Trilha em estilo Lo-Fi acolhedor e rítmico composta para fase inicial (Stage 1). Construída com loop contínuo sem cortes, equilíbrio espectral e headroom reservado para SFX de gameplay.",
-            en: "Cozy, rhythmic Lo-Fi soundtrack composed for an opening level (Stage 1). Built with a seamless loop, balanced spectrum, and dedicated headroom for gameplay SFX."
-          },
-          tags: ["Lo-Fi VGM", "Seamless Loop", "Ableton Live", "Stage Theme"]
-        },
-        {
-          id: "bubbles-calm",
-          youtubeId: "v_jpDFDpa4s",
-          youtubeWatchUrl: "https://youtu.be/v_jpDFDpa4s",
-          category: {
-            pt: "GAME OST • AMBIENT / AQUATIC STAGE",
-            en: "GAME OST • AMBIENT / AQUATIC STAGE"
-          },
-          title: {
-            pt: "Bubbles Calm — Atmosfera Subaquática",
-            en: "Bubbles Calm — Aquatic Atmosphere"
-          },
-          description: {
-            pt: "Composição atmosférica inspirada nos clássicos temas aquáticos de plataforma (estilo Donkey Kong / David Wise). Camadas de pads envolventes, harmonia suspensa e textura fluida para exploração.",
-            en: "Atmospheric composition inspired by classic aquatic platformer themes (Donkey Kong / David Wise style). Lush synth pads, suspended harmony, and fluid textures built for exploration."
-          },
-          tags: ["Aquatic Ambience", "Atmospheric VGM", "Ableton Live", "FMOD Ready"]
-        }
-      ],
-
-      commercial: [
-        {
-          title: { pt: "Jingles Comerciais", en: "Commercial Jingles" },
-          subtitle: { pt: "Identidade sonora & trilhas publicitárias", en: "Sonic branding & advertising tracks" },
-          description: {
-            pt: "Composição e produção musical completa para marcas, campanhas locais e digitais com foco em memorização imediata.",
-            en: "Complete musical composition and production for brands, local and digital campaigns focused on instant recall."
-          }
-        },
-        {
-          title: { pt: "Locuções & Vinhetas", en: "Voice-Overs & Bumpers" },
-          subtitle: { pt: "Voz comercial, varejo, institucional & chamadas", en: "Commercial voice, retail, corporate & promos" },
-          description: {
-            pt: "Gravação, edição, tratamento vocal e sonorização de spots para rádio, vídeos institucionais, eventos e sistemas de som.",
-            en: "Recording, editing, vocal processing, and sound design for radio spots, corporate videos, events, and PA systems."
-          }
-        }
-      ]
-    };
-  </script>
-
-  <!-- NAVBAR FIXA -->
-  <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 font-mono text-sm font-bold group-hover:bg-emerald-500/20 transition">
-          IA
-        </div>
-        <div class="leading-tight">
-          <span class="block font-display text-sm font-bold tracking-wide text-zinc-100">ISMAILE ALANS</span>
-          <span class="block font-mono text-[10px] tracking-widest text-emerald-400">SMY GAME SOUND</span>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
-        <a href="#midi-stage" data-i18n="nav_midi" class="hover:text-zinc-100 transition">MIDI Scroll</a>
-        <a href="#game-audio" data-i18n="nav_portfolio" class="hover:text-zinc-100 transition">Demos em Vídeo</a>
-        <a href="#workflow" data-i18n="nav_workflow" class="hover:text-zinc-100 transition">Workflow</a>
-        <a href="#commercial" data-i18n="nav_commercial" class="hover:text-zinc-100 transition">Áudio Comercial</a>
-        <a href="#about" data-i18n="nav_about" class="hover:text-zinc-100 transition">Sobre</a>
-      </nav>
-
-      <div class="flex items-center gap-2.5">
-        <!-- BOTÃO PARA ATIVAR SOM DO SCROLL MIDI -->
-        <button id="midi-sound-toggle" onclick="toggleMidiAudio()" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-300 hover:border-emerald-500/50 transition">
-          <span id="midi-led" class="h-2 w-2 rounded-full bg-zinc-500"></span>
-          <span id="midi-btn-label" data-i18n="midi_off">MIDI Som: OFF</span>
-        </button>
-
-        <div class="flex items-center rounded-lg border border-zinc-800 bg-zinc-900 p-0.5 font-mono text-xs">
-          <button id="btn-pt" onclick="setLanguage('pt')" class="rounded-md px-2 py-1 font-semibold bg-emerald-500 text-zinc-950 transition">PT</button>
-          <button id="btn-en" onclick="setLanguage('en')" class="rounded-md px-2 py-1 text-zinc-400 hover:text-zinc-100 transition">EN</button>
-        </div>
+  <!-- TELA DE START (DESBLOQUEIA O ÁUDIO DO JOGO) -->
+  <div id="start-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-zinc-950/95 backdrop-blur-md px-4 text-center transition-opacity duration-500">
+    <div class="max-w-md space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/90 p-8 shadow-2xl">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/10 font-mono text-lg font-bold text-emerald-400">
+        SMY
       </div>
+      <div class="space-y-2">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">INTERACTIVE SOUND WORLD</span>
+        <h1 class="font-display text-3xl font-bold text-white">Ismaile Alans</h1>
+        <p class="text-sm text-zinc-400">
+          Esta página é um cenário sonorizado. Role o mouse para caminhar pelas fases e ouvir o áudio adaptativo reagir a cada ambiente.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 pt-2">
+        <button onclick="startGame(true)" class="w-full rounded-xl bg-emerald-500 px-6 py-3.5 font-mono text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/25">
+          ▶ PRESS START (COM SOM)
+        </button>
+        <button onclick="startGame(false)" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-6 py-2.5 font-mono text-xs text-zinc-400 hover:text-white transition">
+          Entrar sem áudio de fundo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD SUPERIOR FIXO (ESTILO INTERFACE DE JOGO / FMOD) -->
+  <header class="fixed top-0 left-0 right-0 z-40 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <span class="font-display text-sm font-bold tracking-wide text-white">ISMAILE ALANS</span>
+        <span class="hidden sm:inline-block rounded bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 font-mono text-[10px] text-emerald-400">SMY GAME SOUND</span>
+      </div>
+
+      <!-- INDICADOR DE BIOMA / PARÂMETRO FMOD EM TEMPO REAL -->
+      <div class="hidden md:flex items-center gap-4 font-mono text-xs">
+        <span class="text-zinc-500">ZONE:</span>
+        <span id="hud-zone" class="text-emerald-400 font-semibold">01_STUDIO_PULSE</span>
+        <span class="text-zinc-700">|</span>
+        <span class="text-zinc-500">LPF SNAPSHOT:</span>
+        <span id="hud-filter" class="text-zinc-300">OPEN (18kHz)</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="audio-toggle-btn" onclick="toggleAudioMute()" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs text-zinc-300 hover:border-emerald-500/50 transition">
+          🔊 SFX/BGM: ON
+        </button>
+        <button onclick="jumpToStage(3)" class="rounded-lg bg-emerald-500 px-3 py-1.5 font-mono text-xs font-bold text-zinc-950 hover:bg-emerald-400 transition">
+          CONTATO
+        </button>
+      </div>
+    </div>
+    <!-- BARRA DE PROGRESSO DA FASE -->
+    <div class="h-0.5 w-full bg-zinc-900">
+      <div id="hud-progress" class="h-full w-0 bg-emerald-400 transition-all duration-100"></div>
     </div>
   </header>
 
-  <!-- HERO + MIDI SCROLL SEQUENCER STAGE -->
-  <section id="top" class="relative border-b border-zinc-800/80 daw-grid">
-    <div class="mx-auto max-w-6xl px-4 pt-14 pb-10 sm:px-6">
-      <div class="max-w-3xl space-y-5">
-        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
-          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span data-i18n="hero_badge">Disponível para projetos indie & Game Jams</span>
-        </div>
+  <!-- TRILHO DE SCROLL VERTICAL (CONTROLA O DESLOCAMENTO HORIZONTAL DO MUNDO) -->
+  <main id="scroll-track" class="relative h-[480vh]">
+    <!-- CÂMERA FIXA NA TELA -->
+    <div id="viewport" class="sticky top-0 h-screen w-screen overflow-hidden stage-grid transition-colors duration-700 bg-zinc-950">
 
-        <h1 class="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Ismaile Alans
-        </h1>
-        <p data-i18n="hero_role" class="font-display text-xl font-medium text-emerald-400 sm:text-2xl">
-          Game Sound Designer & Compositor Musical
-        </p>
-        <p data-i18n="hero_desc" class="text-base leading-relaxed text-zinc-400 sm:text-lg">
-          Role a página para montar a sequência MIDI em tempo real — ative o som no topo para ouvir cada bloco ganhar vida até chegar nas demonstrações em vídeo.
-        </p>
+      <!-- MUNDO HORIZONTAL (4 TELAS DE LARGURA = 400vw) -->
+      <div id="world-strip" class="flex h-full w-[400vw] will-change-transform">
 
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <button onclick="activateMidiAndScroll()" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20">
-            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <span data-i18n="hero_cta_midi">Ativar Som & Rolar Sequência</span>
-          </button>
-          <a href="#game-audio" data-i18n="hero_cta_demos" class="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900/90 px-5 py-3 text-sm font-semibold text-zinc-100 hover:border-emerald-500/50 transition">
-            Ir Direto para os Vídeos
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- ÁREA DE SCROLL MIDI INTERATIVO (240vh PARA EXPERIÊNCIA PROGRESSIVA) -->
-    <div id="midi-stage" class="relative h-[230vh] mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="sticky top-20 rounded-2xl border border-zinc-800 bg-zinc-950/95 p-5 sm:p-8 shadow-2xl overflow-hidden">
-        <!-- BARRA SUPERIOR DO PIANO ROLL -->
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4 mb-6">
-          <div class="flex items-center gap-3">
-            <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">// INTERACTIVE MIDI TIMELINE</span>
-            <span id="midi-bar-counter" class="rounded bg-zinc-900 border border-zinc-700 px-2.5 py-0.5 font-mono text-xs text-zinc-300">BAR 01 / 04</span>
-          </div>
-          <div class="flex items-center gap-3 font-mono text-xs text-zinc-400">
-            <span>C Minor Pentatonic • 432Hz</span>
-            <span id="midi-progress-pct" class="text-emerald-400 font-semibold">0%</span>
-          </div>
-        </div>
-
-        <!-- PIANO ROLL VISUALIZER COM PLAYHEAD -->
-        <div class="relative rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 mb-6 overflow-hidden">
-          <!-- AGULHA PLAYHEAD -->
-          <div id="midi-playhead" class="pointer-events-none absolute top-0 bottom-0 left-0 w-0.5 bg-emerald-400 shadow-[0_0_12px_#10b981] z-20 transition-all duration-75"></div>
-
-          <!-- 4 FAIXAS MIDI (MELODIA, HARMONIA, ARPEJO, SUB) -->
-          <div class="space-y-2.5 font-mono text-[10px] text-zinc-500">
-            <div class="grid grid-cols-8 gap-2 items-center">
-              <div id="note-0" class="midi-note col-span-2 h-6 rounded border border-zinc-700 bg-zinc-800/80 flex items-center px-2 text-zinc-300">C5 • Lead</div>
-              <div class="col-span-2"></div>
-              <div id="note-4" class="midi-note col-span-2 h-6 rounded border border-zinc-700 bg-zinc-800/80 flex items-center px-2 text-zinc-300">G5 • Bell</div>
-              <div id="note-6" class="midi-note col-span-2 h-6 rounded border border-zinc-700 bg-zinc-800/80 flex items-center px-2 text-zinc-300">Bb5 • Air</div>
+        <!-- ================= FASE 01: INTRODUÇÃO & PULSO ================= -->
+        <section class="relative flex h-full w-screen shrink-0 flex-col justify-center px-6 sm:px-16">
+          <div class="mx-auto w-full max-w-4xl space-y-5 pb-20">
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs text-emerald-300">
+              <span>STAGE 01 // COMPOSIÇÃO & SOUND DESIGN</span>
             </div>
-            <div class="grid grid-cols-8 gap-2 items-center">
-              <div class="col-span-1"></div>
-              <div id="note-1" class="midi-note col-span-3 h-6 rounded border border-zinc-700 bg-zinc-800/80 flex items-center px-2 text-zinc-300">Eb4 • Pad</div>
-              <div id="note-5" class="midi-note col-span-3 h-6 rounded border border-zinc-700 bg-zinc-800/80 flex items-center px-2 text-zinc-300">F4 • Chord</div>
-              <div class="col-span-1"></div>
-            </div>
-            <div class="grid grid-cols-8 gap-2 items-center">
-              <div id="note-2" class="midi-note col-span-2 h-6 rounded border border-zinc-700 bg-zinc-800/80 flex items-center px-2 text-zinc-300">G3 • Arp</div>
-              <div id="note-3" class="midi-note col-span-2 h-6 rounded border border-zinc-700 bg-zinc-800/80 flex items-center px-2 text-zinc-300">Bb3 • Arp</div>
-              <div class="col-span-2"></div>
-              <div id="note-7" class="midi-note col-span-2 h-6 rounded border border-zinc-700 bg-zinc-800/80 flex items-center px-2 text-zinc-300">C6 • Resolve</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FRASES QUE SE MONTAM PROGRESSIVAMENTE COM O SCROLL -->
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div id="phrase-0" class="phrase-card rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 space-y-1.5">
-            <span class="font-mono text-[11px] text-emerald-400">01 // PULSO</span>
-            <h3 data-i18n="p1_t" class="font-display text-base font-bold text-white">Cada jogo tem um ritmo</h3>
-            <p data-i18n="p1_d" class="text-xs leading-relaxed text-zinc-400">Loops contínuos sem cortes que sustentam a imersão sem cansar o jogador.</p>
-          </div>
-
-          <div id="phrase-1" class="phrase-card rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 space-y-1.5">
-            <span class="font-mono text-[11px] text-emerald-400">02 // ATMOSFERA</span>
-            <h3 data-i18n="p2_t" class="font-display text-base font-bold text-white">Textura e identidade</h3>
-            <p data-i18n="p2_d" class="text-xs leading-relaxed text-zinc-400">Do Lo-Fi acolhedor à exploração subaquática, cada timbre conta a história da fase.</p>
-          </div>
-
-          <div id="phrase-2" class="phrase-card rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 space-y-1.5">
-            <span class="font-mono text-[11px] text-emerald-400">03 // INTEGRAÇÃO</span>
-            <h3 data-i18n="p3_t" class="font-display text-base font-bold text-white">Pronto para a Engine</h3>
-            <p data-i18n="p3_d" class="text-xs leading-relaxed text-zinc-400">Stems organizados, FMOD Studio e integração limpa em Godot com headroom para SFX.</p>
-          </div>
-
-          <div id="phrase-3" class="phrase-card rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 space-y-1.5">
-            <span class="font-mono text-[11px] text-emerald-400">04 // SHOWCASE</span>
-            <h3 data-i18n="p4_t" class="font-display text-base font-bold text-white">Ouça na prática</h3>
-            <p data-i18n="p4_d" class="text-xs leading-relaxed text-zinc-400">Continue descendo para assistir às demonstrações sincronizadas em vídeo logo abaixo.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEÇÃO PRINCIPAL: DEMOS EM VÍDEO (YOUTUBE EMBED + METADADOS TÉCNICOS) -->
-  <section id="game-audio" class="border-b border-zinc-800/80 py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="mb-12 max-w-2xl space-y-3">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// VIDEO & AUDIO DEMOS</span>
-        <h2 data-i18n="port_title" class="font-display text-3xl font-bold text-white sm:text-4xl">
-          Demonstrações em Vídeo & Trilhas Originais
-        </h2>
-        <p data-i18n="port_desc" class="text-zinc-400">
-          Assista às composições aplicadas em contexto de jogo, com foco em ambientação, loop e dinâmica sonora.
-        </p>
-      </div>
-
-      <div id="demos-grid" class="grid gap-8 lg:grid-cols-2"></div>
-    </div>
-  </section>
-
-  <!-- WORKFLOW & TECH STACK -->
-  <section id="workflow" class="border-b border-zinc-800/80 bg-zinc-950/60 py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="mb-12 max-w-2xl space-y-3">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// PIPELINE & TECH STACK</span>
-        <h2 data-i18n="wf_title" class="font-display text-3xl font-bold text-white sm:text-4xl">
-          Workflow Técnico & Ferramentas
-        </h2>
-        <p data-i18n="wf_desc" class="text-zinc-400">
-          Do conceito sonoro à implementação na engine: um fluxo pensado para facilitar a vida de desenvolvedores indie e estúdios.
-        </p>
-      </div>
-
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-2xl border border-zinc-800 bg-surface p-6 space-y-4">
-          <div class="font-mono text-xs text-emerald-400">01 // SFX & FOLEY</div>
-          <h3 data-i18n="wf_1_t" class="font-display text-lg font-bold text-white">Sound Design & Foley</h3>
-          <p data-i18n="wf_1_d" class="text-sm leading-relaxed text-zinc-400">
-            Gravação orgânica, síntese criativa, camadas de impacto (SFX) e ambiências imersivas sob medida para cada cena.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-2 font-mono text-[11px] text-zinc-300">
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">SFX</span>
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Foley</span>
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">UI Audio</span>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-zinc-800 bg-surface p-6 space-y-4">
-          <div class="font-mono text-xs text-emerald-400">02 // COMPOSITION</div>
-          <h3 data-i18n="wf_2_t" class="font-display text-lg font-bold text-white">Composição Musical</h3>
-          <p data-i18n="wf_2_d" class="text-sm leading-relaxed text-zinc-400">
-            Trilhas originais, temas emocionais memoráveis, loops sem cortes e camadas verticais que acompanham a narrativa.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-2 font-mono text-[11px] text-zinc-300">
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">OST</span>
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Stems</span>
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Loops</span>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-zinc-800 bg-surface p-6 space-y-4">
-          <div class="font-mono text-xs text-emerald-400">03 // MIDDLEWARE</div>
-          <h3 data-i18n="wf_3_t" class="font-display text-lg font-bold text-white">Áudio Interativo</h3>
-          <p data-i18n="wf_3_d" class="text-sm leading-relaxed text-zinc-400">
-            Criação de eventos dinâmicos em FMOD Studio, transições adaptativas, randomização e parâmetros em tempo real.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-2 font-mono text-[11px] text-zinc-300">
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">FMOD Studio</span>
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Adaptive</span>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-zinc-800 bg-surface p-6 space-y-4">
-          <div class="font-mono text-xs text-emerald-400">04 // ENGINE & DEV</div>
-          <h3 data-i18n="wf_4_t" class="font-display text-lg font-bold text-white">Integração & Tech</h3>
-          <p data-i18n="wf_4_d" class="text-sm leading-relaxed text-zinc-400">
-            Produção no Ableton Live, integração prática em Godot Engine, otimização de assets (.ogg/.wav) e organização de pipeline.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-2 font-mono text-[11px] text-zinc-300">
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Ableton Live</span>
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Godot</span>
-            <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Git</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMMERCIAL AUDIO SECTION -->
-  <section id="commercial" class="border-b border-zinc-800/80 py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="mb-12 max-w-2xl space-y-3">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-400">// COMMERCIAL SERVICES</span>
-        <h2 data-i18n="comm_title" class="font-display text-3xl font-bold text-white sm:text-4xl">
-          Áudio Comercial & Voz — Jingles e Locuções
-        </h2>
-        <p data-i18n="comm_desc" class="text-zinc-400">
-          Além de projetos para games, sigo atendendo marcas, produtoras e anunciantes com produção de jingles, vinhetas e locuções comerciais com acabamento de estúdio.
-        </p>
-      </div>
-
-      <div id="commercial-grid" class="grid gap-6 md:grid-cols-2"></div>
-    </div>
-  </section>
-
-  <!-- ABOUT SECTION -->
-  <section id="about" class="border-b border-zinc-800/80 bg-zinc-950/60 py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
-        <div class="lg:col-span-4 rounded-2xl border border-zinc-800 bg-surface p-6 space-y-6">
-          <div class="flex items-center gap-4">
-            <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/10 font-display text-xl font-bold text-emerald-400">
-              IA
-            </div>
-            <div>
-              <h3 class="font-display text-lg font-bold text-white">Ismaile Alans</h3>
-              <p class="text-xs text-emerald-400">Sound Designer & Composer</p>
-              <p class="text-xs text-zinc-500 mt-0.5">Rio Grande do Sul, Brasil • Remote</p>
-            </div>
-          </div>
-
-          <div class="space-y-3 border-t border-zinc-800 pt-4 text-xs">
-            <div class="flex justify-between">
-              <span class="text-zinc-500">DAW Principal</span>
-              <span class="font-mono text-zinc-200">Ableton Live</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-zinc-500">Middleware</span>
-              <span class="font-mono text-zinc-200">FMOD Studio</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-zinc-500">Engine & Código</span>
-              <span class="font-mono text-zinc-200">Godot / Scripting</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-zinc-500">Padrão de Entrega</span>
-              <span class="font-mono text-zinc-200">48kHz / 24-bit WAV & OGG</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-8 space-y-5">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// ABOUT ME</span>
-          <h2 data-i18n="about_title" class="font-display text-3xl font-bold text-white sm:text-4xl">
-            Onde a sensibilidade musical encontra a lógica da programação.
-          </h2>
-          <div class="space-y-4 text-base leading-relaxed text-zinc-400">
-            <p data-i18n="about_p1">
-              Sou Ismaile Alans, músico, produtor de áudio e Sound Designer dedicado ao universo de jogos digitais. Minha trajetória começou na produção musical e no áudio comercial, e hoje concentro minha energia e estudos contínuos em Game Audio — criando efeitos sonoros originais, ambiências ricas e trilhas interativas que dão peso, ritmo e identidade a cada jogada.
+            <h2 class="font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
+              Mundos digitais ganham alma através do som.
+            </h2>
+            <p class="max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+              Sou <strong class="text-white">Ismaile Alans</strong>, compositor musical e Game Sound Designer. Role para baixo para caminhar pelas fases e ouvir como a trilha e a ambiência se transformam em tempo real.
             </p>
-            <p data-i18n="about_p2">
-              Meu grande diferencial para equipes de desenvolvimento é unir o ouvido criativo a uma base técnica sólida em tecnologia e programação. Por compreender como funcionam motores de jogo, estados, gatilhos e otimização de memória, não entrego apenas arquivos soltos: penso no som como parte viva do gameplay, reduzindo atritos na integração e economizando horas valiosas do time dev.
-            </p>
-            <p data-i18n="about_p3" class="text-zinc-300 font-medium">
-              Se você está construindo um jogo indie, montando equipe para uma Game Jam ou precisa elevar o nível de imersão do seu projeto, vamos conversar.
+            <div class="flex flex-wrap gap-2 pt-2 font-mono text-xs text-zinc-300">
+              <span class="rounded-lg border border-zinc-800 bg-zinc-900/90 px-3 py-1.5">Ableton Live</span>
+              <span class="rounded-lg border border-zinc-800 bg-zinc-900/90 px-3 py-1.5">FMOD Studio</span>
+              <span class="rounded-lg border border-zinc-800 bg-zinc-900/90 px-3 py-1.5">Trilhas Adaptativas & Loops</span>
+              <span class="rounded-lg border border-zinc-800 bg-zinc-900/90 px-3 py-1.5">SFX & Foley</span>
+            </div>
+            <p class="pt-4 font-mono text-xs text-emerald-400 animate-pulse">
+              ↓ ROLE O MOUSE PARA AVANÇAR NA FASE →
             </p>
           </div>
+        </section>
+
+        <!-- ================= FASE 02: DEMO 01 - LOFI KITTEN ================= -->
+        <section class="relative flex h-full w-screen shrink-0 flex-col justify-center px-6 sm:px-16">
+          <div class="mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-12 lg:items-center pb-20">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">STAGE 02 // GAMEPLAY DEMO</span>
+              <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">
+                Kitten Stage 1
+              </h2>
+              <p class="text-sm leading-relaxed text-zinc-300">
+                Trilha original em estilo Lo-Fi acolhedor composta para fase inicial. Desenvolvida no Ableton Live com loop perfeito sem cortes, equilíbrio dinâmico e espaço limpo para os efeitos sonoros do personagem.
+              </p>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-amber-200/90">
+                <span class="rounded bg-amber-500/10 border border-amber-500/30 px-2.5 py-1">Lo-Fi VGM</span>
+                <span class="rounded bg-amber-500/10 border border-amber-500/30 px-2.5 py-1">Seamless Loop</span>
+                <span class="rounded bg-amber-500/10 border border-amber-500/30 px-2.5 py-1">Ableton Live</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="overflow-hidden rounded-2xl border border-amber-500/30 bg-black shadow-2xl">
+                <div class="aspect-video w-full">
+                  <iframe
+                    id="yt-kitten"
+                    class="h-full w-full"
+                    src="https://www.youtube.com/embed/j7hpnE6JPMM?enablejsapi=1&rel=0&modestbranding=1"
+                    title="Kitten Stage 1 - Game Music Demo"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= FASE 03: DEMO 02 - BUBBLES CALM (AQUATIC) ================= -->
+        <section class="relative flex h-full w-screen shrink-0 flex-col justify-center px-6 sm:px-16">
+          <!-- Bolhas decorativas da fase aquática -->
+          <div class="pointer-events-none absolute inset-0 overflow-hidden">
+            <div class="bubble absolute bottom-24 left-1/4 h-4 w-4 rounded-full border border-cyan-400/40 bg-cyan-400/10"></div>
+            <div class="bubble absolute bottom-28 left-2/3 h-6 w-6 rounded-full border border-cyan-400/40 bg-cyan-400/10" style="animation-delay: 1.5s;"></div>
+            <div class="bubble absolute bottom-20 left-1/2 h-3 w-3 rounded-full border border-cyan-400/40 bg-cyan-400/10" style="animation-delay: 2.7s;"></div>
+          </div>
+
+          <div class="mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-12 lg:items-center pb-20">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">STAGE 03 // AQUATIC AMBIENCE</span>
+              <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">
+                Bubbles Calm
+              </h2>
+              <p class="text-sm leading-relaxed text-zinc-300">
+                Inspirada nos clássicos temas subaquáticos (estilo Donkey Kong / David Wise). Camadas de pads etéreos e harmonia suspensa projetadas para transição de filtro passa-baixa (Low-Pass) no FMOD Studio ao submergir.
+              </p>
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-cyan-200/90">
+                <span class="rounded bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1">Aquatic OST</span>
+                <span class="rounded bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1">FMOD Low-Pass</span>
+                <span class="rounded bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1">Atmospheric</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="overflow-hidden rounded-2xl border border-cyan-500/30 bg-black shadow-2xl">
+                <div class="aspect-video w-full">
+                  <iframe
+                    id="yt-bubbles"
+                    class="h-full w-full"
+                    src="https://www.youtube.com/embed/v_jpDFDpa4s?enablejsapi=1&rel=0&modestbranding=1"
+                    title="Bubbles Calm - Aquatic Ambience Demo"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= FASE 04: PORTAL FINAL (WORKFLOW, COMERCIAL & CONTATO) ================= -->
+        <section class="relative flex h-full w-screen shrink-0 flex-col justify-center px-6 sm:px-16">
+          <div class="mx-auto w-full max-w-5xl space-y-6 pb-20">
+            <div class="space-y-2">
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">STAGE 04 // FINAL PORTAL & PIPELINE</span>
+              <h2 class="font-display text-3xl font-bold text-white sm:text-4xl">
+                Pronto para dar som ao seu próximo projeto?
+              </h2>
+              <p class="max-w-2xl text-sm text-zinc-400">
+                Entrega organizada em Stems, Loops e eventos dinâmicos no FMOD Studio (48kHz / 24-bit WAV & OGG). Também produzo jingles, vinhetas e locuções comerciais com acabamento de estúdio.
+              </p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-3">
+              <a href="https://wa.me/5551935017112?text=Ol%C3%A1%20Ismaile!%20Joguei%20seu%20portf%C3%B3lio%20interativo%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-emerald-500/40 bg-emerald-500/15 p-5 hover:bg-emerald-500/25 transition">
+                <span class="block font-mono text-xs text-emerald-400">WhatsApp Direto</span>
+                <span class="mt-1 block font-display text-lg font-bold text-white">(51) 93501-7112</span>
+              </a>
+
+              <a href="https://www.instagram.com/ismaile_sound_designer/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-5 hover:border-emerald-500/50 transition">
+                <span class="block font-mono text-xs text-zinc-400">Instagram</span>
+                <span class="mt-1 block font-display text-lg font-bold text-white">@ismaile_sound_designer</span>
+              </a>
+
+              <button onclick="copyEmail()" class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-5 text-left hover:border-emerald-500/50 transition">
+                <span id="email-label" class="block font-mono text-xs text-zinc-400">E-mail (clique para copiar)</span>
+                <span class="mt-1 block truncate font-display text-base font-bold text-white">ismailealans@gmail.com</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 border-t border-zinc-800/80 pt-4 font-mono text-xs text-zinc-500">
+              <span>© 2026 Ismaile Alans — SMY GAME SOUND</span>
+              <span>Ableton Live • FMOD Studio • 48kHz / 24-bit</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- CHÃO DO JOGO + PERSONAGEM SINTETIZADOR/EXPLORADOR -->
+      <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-20 border-t border-zinc-800 bg-zinc-950/90 backdrop-blur-sm">
+        <!-- Ondas sonoras no chão -->
+        <div class="mx-auto flex h-full max-w-6xl items-center justify-between px-8 font-mono text-[10px] text-zinc-600">
+          <span>[01. INTRO]</span>
+          <span>[02. KITTEN STAGE]</span>
+          <span>[03. BUBBLES CALM]</span>
+          <span>[04. CONTACT PORTAL]</span>
+        </div>
+
+        <!-- PERSONAGEM DO JOGADOR -->
+        <div id="player-avatar" class="absolute bottom-14 left-12 sm:left-24 flex flex-col items-center transition-transform duration-150">
+          <div class="mb-1 rounded bg-emerald-500/20 border border-emerald-500/40 px-1.5 py-0.5 font-mono text-[9px] text-emerald-300">
+            SMY
+          </div>
+          <!-- Corpo estilizado com fones de ouvido -->
+          <div class="relative flex h-11 w-11 items-center justify-center rounded-xl border-2 border-emerald-400 bg-zinc-900 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+            <!-- Fone de ouvido -->
+            <div class="absolute -left-1.5 h-5 w-1.5 rounded-full bg-emerald-400"></div>
+            <div class="absolute -right-1.5 h-5 w-1.5 rounded-full bg-emerald-400"></div>
+            <!-- Visor / Olhos -->
+            <div class="flex gap-1.5">
+              <span class="h-2 w-1.5 rounded-full bg-emerald-300"></span>
+              <span class="h-2 w-1.5 rounded-full bg-emerald-300"></span>
+            </div>
+          </div>
         </div>
       </div>
+
     </div>
-  </section>
+  </main>
 
-  <!-- CONTACT SECTION (LINKS DIRETO NO HTML PARA NUNCA FALHAR) -->
-  <section id="contact" class="py-20">
-    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 space-y-8">
-      <div class="space-y-3">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">// LET'S COLLABORATE</span>
-        <h2 data-i18n="cont_title" class="font-display text-3xl font-bold text-white sm:text-4xl">
-          Vamos dar voz e impacto ao seu jogo?
-        </h2>
-        <p data-i18n="cont_desc" class="mx-auto max-w-xl text-zinc-400">
-          Aberto a novos projetos indie, freelas de Sound Design, trilhas originais, Game Jams e produções comerciais.
-        </p>
-      </div>
-
-      <div class="grid gap-4 sm:grid-cols-3 text-left">
-        <a href="https://wa.me/5551935017112?text=Ol%C3%A1%20Ismaile!%20Vi%20seu%20portf%C3%B3lio%20de%20Game%20Audio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5 hover:bg-emerald-500/20 transition">
-          <span class="block font-mono text-xs text-emerald-400">WhatsApp</span>
-          <span class="mt-1 block font-display text-base font-bold text-white">(51) 93501-7112</span>
-        </a>
-
-        <a href="https://www.instagram.com/ismaile_sound_designer/" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-zinc-800 bg-surface p-5 hover:border-emerald-500/50 transition">
-          <span class="block font-mono text-xs text-zinc-400">Instagram</span>
-          <span class="mt-1 block font-display text-base font-bold text-white">@ismaile_sound_designer</span>
-        </a>
-
-        <button onclick="copyEmail()" class="rounded-2xl border border-zinc-800 bg-surface p-5 text-left hover:border-emerald-500/50 transition">
-          <span id="email-label" class="block font-mono text-xs text-zinc-400">E-mail (clique para copiar)</span>
-          <span class="mt-1 block truncate font-display text-base font-bold text-white">ismailealans@gmail.com</span>
-        </button>
-      </div>
-
-      <footer class="border-t border-zinc-900 pt-8 text-xs text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>© 2026 Ismaile Alans — SMY GAME SOUND.</span>
-        <span class="font-mono">48kHz / 24-bit • Built for Indie Games</span>
-      </footer>
-    </div>
-  </section>
-
-  <!-- WEB AUDIO SYNTH ENGINE + SCROLL SEQUENCER + RENDER -->
+  <!-- ENGINE DE ÁUDIO ADAPTATIVO (WEB AUDIO API) + CONTROLE DE CÂMERA -->
   <script>
-    let currentLang = 'pt';
     let audioCtx = null;
-    let midiSoundEnabled = false;
-    let lastTriggeredStep = -1;
+    let isAudioEnabled = false;
+    let isVideoPlaying = false;
+    let masterGain = null;
+    let bgFilter = null;
+    let walkTimeout = null;
+    let lastStepTrigger = 0;
+    let currentZoneIndex = 0;
 
-    // Frequências em 432Hz (escala C Menor Pentatônica: C, Eb, F, G, Bb)
-    const MIDI_NOTES_432 = [
-      513.74, // C5
-      305.47, // Eb4
-      192.43, // G3
-      228.84, // Bb3
-      769.74, // G5
-      342.88, // F4
-      915.36, // Bb5
-      1027.47 // C6
+    // Notas em 432Hz para cada fase (mudança harmônica adaptativa por bioma)
+    const ZONE_CHORDS = [
+      [256.87, 305.47, 384.87], // Fase 1: C4, Eb4, G4 (Pulso neutro)
+      [228.84, 288.33, 342.88], // Fase 2: Bb3, D4, F4 (Clima Lo-Fi quente)
+      [192.43, 256.87, 305.47], // Fase 3: G3, C4, Eb4 (Subaquático profundo)
+      [256.87, 323.63, 384.87]  // Fase 4: C4, E4, G4 (Resolução maior)
     ];
 
-    const I18N = {
-      pt: {
-        nav_midi: "MIDI Scroll",
-        nav_portfolio: "Demos em Vídeo",
-        nav_workflow: "Workflow",
-        nav_commercial: "Áudio Comercial",
-        nav_about: "Sobre",
-        midi_off: "MIDI Som: OFF",
-        midi_on: "MIDI Som: ON",
-        hero_badge: "Disponível para projetos indie & Game Jams",
-        hero_role: "Game Sound Designer & Compositor Musical",
-        hero_desc: "Role a página para montar a sequência MIDI em tempo real — ative o som no topo para ouvir cada bloco ganhar vida até chegar nas demonstrações em vídeo.",
-        hero_cta_midi: "Ativar Som & Rolar Sequência",
-        hero_cta_demos: "Ir Direto para os Vídeos",
-        p1_t: "Cada jogo tem um ritmo",
-        p1_d: "Loops contínuos sem cortes que sustentam a imersão sem cansar o jogador.",
-        p2_t: "Textura e identidade",
-        p2_d: "Do Lo-Fi acolhedor à exploração subaquática, cada timbre conta a história da fase.",
-        p3_t: "Pronto para a Engine",
-        p3_d: "Stems organizados, FMOD Studio e integração limpa em Godot com headroom para SFX.",
-        p4_t: "Ouça na prática",
-        p4_d: "Continue descendo para assistir às demonstrações sincronizadas em vídeo logo abaixo.",
-        port_title: "Demonstrações em Vídeo & Trilhas Originais",
-        port_desc: "Assista às composições aplicadas em contexto de jogo, com foco em ambientação, loop e dinâmica sonora.",
-        wf_title: "Workflow Técnico & Ferramentas",
-        wf_desc: "Do conceito sonoro à implementação na engine: um fluxo pensado para facilitar a vida de desenvolvedores indie e estúdios.",
-        wf_1_t: "Sound Design & Foley",
-        wf_1_d: "Gravação orgânica, síntese criativa, camadas de impacto (SFX) e ambiências imersivas sob medida para cada cena.",
-        wf_2_t: "Composição Musical",
-        wf_2_d: "Trilhas originais, temas emocionais memoráveis, loops sem cortes e camadas verticais que acompanham a narrativa.",
-        wf_3_t: "Áudio Interativo",
-        wf_3_d: "Criação de eventos dinâmicos em FMOD Studio, transições adaptativas, randomização e parâmetros em tempo real.",
-        wf_4_t: "Integração & Tech",
-        wf_4_d: "Produção no Ableton Live, integração prática em Godot Engine, otimização de assets (.ogg/.wav) e organização de pipeline.",
-        comm_title: "Áudio Comercial & Voz — Jingles e Locuções",
-        comm_desc: "Além de projetos para games, sigo atendendo marcas, produtoras e anunciantes com produção de jingles, vinhetas e locuções comerciais com acabamento de estúdio.",
-        about_title: "Onde a sensibilidade musical encontra a lógica da programação.",
-        about_p1: "Sou Ismaile Alans, músico, produtor de áudio e Sound Designer dedicado ao universo de jogos digitais. Minha trajetória começou na produção musical e no áudio comercial, e hoje concentro minha energia e estudos contínuos em Game Audio — criando efeitos sonoros originais, ambiências ricas e trilhas interativas que dão peso, ritmo e identidade a cada jogada.",
-        about_p2: "Meu grande diferencial para equipes de desenvolvimento é unir o ouvido criativo a uma base técnica sólida em tecnologia e programação. Por compreender como funcionam motores de jogo, estados, gatilhos e otimização de memória, não entrego apenas arquivos soltos: penso no som como parte viva do gameplay, reduzindo atritos na integração e economizando horas valiosas do time dev.",
-        about_p3: "Se você está construindo um jogo indie, montando equipe para uma Game Jam ou precisa elevar o nível de imersão do seu projeto, vamos conversar.",
-        cont_title: "Vamos dar voz e impacto ao seu jogo?",
-        cont_desc: "Aberto a novos projetos indie, freelas de Sound Design, trilhas originais, Game Jams e produções comerciais."
-      },
-      en: {
-        nav_midi: "MIDI Scroll",
-        nav_portfolio: "Video Demos",
-        nav_workflow: "Workflow",
-        nav_commercial: "Commercial Audio",
-        nav_about: "About",
-        midi_off: "MIDI Sound: OFF",
-        midi_on: "MIDI Sound: ON",
-        hero_badge: "Available for indie projects & Game Jams",
-        hero_role: "Game Sound Designer & Music Composer",
-        hero_desc: "Scroll down to build the MIDI sequence in real time — enable sound at the top to hear each block come alive leading into the video demos.",
-        hero_cta_midi: "Enable Sound & Scroll Sequence",
-        hero_cta_demos: "Jump to Video Demos",
-        p1_t: "Every game has a pulse",
-        p1_d: "Seamless loops designed to sustain immersion without listener fatigue.",
-        p2_t: "Texture & identity",
-        p2_d: "From cozy Lo-Fi to underwater exploration, every timbre tells the stage's story.",
-        p3_t: "Engine-ready delivery",
-        p3_d: "Organized stems, FMOD Studio events, and clean Godot integration with SFX headroom.",
-        p4_t: "Hear it in action",
-        p4_d: "Keep scrolling to watch the synced gameplay & soundtrack demos right below.",
-        port_title: "Video Demos & Original Soundtracks",
-        port_desc: "Watch original compositions paired with gameplay context, focused on atmosphere, looping, and dynamic range.",
-        wf_title: "Technical Workflow & Tools",
-        wf_desc: "From sonic concept to engine implementation: a pipeline built to streamline indie development and studio production.",
-        wf_1_t: "Sound Design & Foley",
-        wf_1_d: "Organic recording, creative synthesis, layered impact SFX, and immersive ambiences tailored to every scene.",
-        wf_2_t: "Music Composition",
-        wf_2_d: "Original soundtracks, memorable themes, seamless loops, and vertical layers that adapt to gameplay.",
-        wf_3_t: "Interactive Audio",
-        wf_3_d: "Dynamic event design in FMOD Studio, adaptive transitions, randomization, and real-time parameters.",
-        wf_4_t: "Integration & Tech",
-        wf_4_d: "Ableton Live production, hands-on Godot Engine integration, asset optimization (.ogg/.wav), and clean pipeline delivery.",
-        comm_title: "Commercial Audio & Voice — Jingles & Spots",
-        comm_desc: "Alongside game projects, I continue serving brands, agencies, and advertisers with studio-grade commercial jingles, bumpers, and voice-overs.",
-        about_title: "Where musical sensitivity meets programming logic.",
-        about_p1: "I am Ismaile Alans, a musician, audio producer, and Sound Designer dedicated to video games. My background started in music production and commercial audio, and today I focus on Game Audio — crafting original SFX, rich ambiences, and interactive soundtracks that bring weight, rhythm, and identity to every action.",
-        about_p2: "My key advantage for dev teams is combining a creative ear with a solid technical foundation in software and programming. Because I understand game engines, state machines, triggers, and memory optimization, I deliver game-ready audio designed for smooth integration.",
-        about_p3: "If you are building an indie game, forming a Game Jam team, or looking to elevate your project's immersion, let's talk.",
-        cont_title: "Ready to give voice and impact to your game?",
-        cont_desc: "Open to indie projects, freelance Sound Design, original soundtracks, Game Jams, and commercial productions."
-      }
-    };
+    const ZONE_INFO = [
+      { name: "01_STUDIO_PULSE", bg: "#09090b", freq: 14000, label: "OPEN (14kHz)" },
+      { name: "02_LOFI_ROOFTOP", bg: "#120f0c", freq: 4500, label: "WARM (4.5kHz)" },
+      { name: "03_DEEP_AQUATIC", bg: "#06131a", freq: 650, label: "UNDERWATER LPF (650Hz)" },
+      { name: "04_FINAL_PORTAL", bg: "#090f0d", freq: 18000, label: "FULL RANGE (18kHz)" }
+    ];
 
-    function playSynthNote(freq) {
-      if (!midiSoundEnabled) return;
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+    function initAudioEngine() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+
+      bgFilter = audioCtx.createBiquadFilter();
+      bgFilter.type = "lowpass";
+      bgFilter.frequency.setValueAtTime(14000, audioCtx.currentTime);
+      bgFilter.Q.setValueAtTime(1.8, audioCtx.currentTime);
+
+      bgFilter.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+
+      // Loop suave de pad ambiente que muda de acorde conforme a fase
+      setInterval(() => {
+        if (!isAudioEnabled || isVideoPlaying || !audioCtx) return;
+        const chord = ZONE_CHORDS[currentZoneIndex] || ZONE_CHORDS[0];
+        chord.forEach((freq, idx) => {
+          playPadNote(freq, idx * 0.12);
+        });
+      }, 2800);
+    }
+
+    function playPadNote(freq, delay) {
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = currentZoneIndex === 2 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.linearRampToValueAtTime(0.12, now + 0.6);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+
+      osc.connect(noteGain);
+      noteGain.connect(bgFilter);
+
+      osc.start(now);
+      osc.stop(now + 2.7);
+    }
+
+    function playFootstepSfx() {
+      if (!isAudioEnabled || isVideoPlaying || !audioCtx) return;
       const now = audioCtx.currentTime;
+      if (now - lastStepTrigger < 0.16) return;
+      lastStepTrigger = now;
+
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
 
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
+      // Timbre do passo muda na fase aquática (bolha) vs estúdio (tick)
+      if (currentZoneIndex === 2) {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.09);
+      } else {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.06);
+      }
 
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
 
       osc.connect(gain);
       gain.connect(audioCtx.destination);
 
       osc.start(now);
-      osc.stop(now + 0.48);
+      osc.stop(now + 0.1);
     }
 
-    function toggleMidiAudio() {
-      midiSoundEnabled = !midiSoundEnabled;
-      const led = document.getElementById('midi-led');
-      const label = document.getElementById('midi-btn-label');
+    function playStartChime() {
+      if (!audioCtx) return;
+      const notes = [513.74, 769.74, 1027.47];
+      notes.forEach((f, i) => {
+        const now = audioCtx.currentTime + i * 0.08;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      });
+    }
 
-      if (midiSoundEnabled) {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function startGame(withAudio) {
+      const overlay = document.getElementById('start-overlay');
+      overlay.style.opacity = '0';
+      setTimeout(() => overlay.style.display = 'none', 500);
+
+      isAudioEnabled = withAudio;
+      updateAudioButton();
+
+      if (withAudio) {
+        initAudioEngine();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        led.className = "h-2 w-2 rounded-full bg-emerald-400 animate-ping";
-        label.textContent = I18N[currentLang].midi_on;
-        playSynthNote(MIDI_NOTES_432[0]);
-      } else {
-        led.className = "h-2 w-2 rounded-full bg-zinc-500";
-        label.textContent = I18N[currentLang].midi_off;
+        playStartChime();
       }
     }
 
-    function activateMidiAndScroll() {
-      if (!midiSoundEnabled) toggleMidiAudio();
-      document.getElementById('midi-stage').scrollIntoView({ behavior: 'smooth' });
+    function toggleAudioMute() {
+      if (!audioCtx) initAudioEngine();
+      isAudioEnabled = !isAudioEnabled;
+      if (isAudioEnabled && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      updateAudioButton();
     }
 
-    function handleMidiScroll() {
-      const stage = document.getElementById('midi-stage');
-      if (!stage) return;
+    function updateAudioButton() {
+      const btn = document.getElementById('audio-toggle-btn');
+      if (btn) {
+        btn.textContent = isAudioEnabled ? "🔊 SFX/BGM: ON" : "🔇 SFX/BGM: OFF";
+      }
+    }
 
-      const rect = stage.getBoundingClientRect();
-      const totalScrollable = rect.height - window.innerHeight;
-      if (totalScrollable <= 0) return;
+    function updateWorldCamera() {
+      const track = document.getElementById('scroll-track');
+      const world = document.getElementById('world-strip');
+      const avatar = document.getElementById('player-avatar');
+      const viewport = document.getElementById('viewport');
+      const hudProgress = document.getElementById('hud-progress');
+      const hudZone = document.getElementById('hud-zone');
+      const hudFilter = document.getElementById('hud-filter');
 
-      const scrolled = Math.min(Math.max(-rect.top, 0), totalScrollable);
-      const progress = scrolled / totalScrollable;
-      const pct = Math.round(progress * 100);
+      if (!track || !world) return;
 
-      const playhead = document.getElementById('midi-playhead');
-      const pctEl = document.getElementById('midi-progress-pct');
-      const barEl = document.getElementById('midi-bar-counter');
+      const maxScroll = track.offsetHeight - window.innerHeight;
+      const currentScroll = Math.min(Math.max(window.scrollY, 0), maxScroll);
+      const progress = maxScroll > 0 ? currentScroll / maxScroll : 0;
 
-      if (playhead) playhead.style.left = `${pct}%`;
-      if (pctEl) pctEl.textContent = `${pct}%`;
+      // Desloca 300vw para a esquerda (mostrando da tela 1 até a tela 4)
+      const translateX = -(progress * 300);
+      world.style.transform = `translate3d(${translateX}vw, 0, 0)`;
 
-      const currentBar = Math.min(4, Math.floor(progress * 4) + 1);
-      if (barEl) barEl.textContent = `BAR 0${currentBar} / 04`;
+      if (hudProgress) hudProgress.style.width = `${progress * 100}%`;
 
-      // 8 passos MIDI ao longo do scroll
-      const step = Math.min(7, Math.floor(progress * 8));
-      for (let i = 0; i < 8; i++) {
-        const noteEl = document.getElementById(`note-${i}`);
-        if (noteEl) {
-          if (i <= step && progress > 0.02) {
-            noteEl.classList.add('active');
-          } else {
-            noteEl.classList.remove('active');
-          }
+      // Animação de caminhada e som de passo
+      if (avatar) {
+        avatar.classList.add('is-walking');
+        clearTimeout(walkTimeout);
+        walkTimeout = setTimeout(() => {
+          avatar.classList.remove('is-walking');
+        }, 180);
+      }
+      playFootstepSfx();
+
+      // Detecta a fase atual (0 a 3) e aplica o snapshot FMOD (filtro e cor de fundo)
+      const zoneIdx = Math.min(3, Math.floor(progress * 3.99));
+      if (zoneIdx !== currentZoneIndex) {
+        currentZoneIndex = zoneIdx;
+        const zone = ZONE_INFO[zoneIdx];
+        if (viewport) viewport.style.backgroundColor = zone.bg;
+        if (hudZone) hudZone.textContent = zone.name;
+        if (hudFilter) hudFilter.textContent = zone.label;
+
+        if (bgFilter && audioCtx) {
+          bgFilter.frequency.setTargetAtTime(zone.freq, audioCtx.currentTime, 0.35);
         }
       }
-
-      // 4 blocos de frases que se destravam
-      for (let p = 0; p < 4; p++) {
-        const phraseEl = document.getElementById(`phrase-${p}`);
-        if (phraseEl) {
-          if (progress >= p * 0.22) {
-            phraseEl.classList.add('unlocked');
-          } else {
-            phraseEl.classList.remove('unlocked');
-          }
-        }
-      }
-
-      if (step !== lastTriggeredStep && progress > 0.02 && progress < 0.99) {
-        lastTriggeredStep = step;
-        playSynthNote(MIDI_NOTES_432[step]);
-      }
     }
 
-    function renderDemos() {
-      const grid = document.getElementById('demos-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      SITE_CONFIG.demos.forEach((demo) => {
-        const card = document.createElement('article');
-        card.className = "rounded-2xl border border-zinc-800 bg-surface overflow-hidden flex flex-col justify-between hover:border-emerald-500/40 transition shadow-xl";
-
-        const tagsHtml = demo.tags.map(t =>
-          `<span class="rounded bg-zinc-900 px-2.5 py-1 font-mono text-[11px] text-zinc-300 border border-zinc-800">${t}</span>`
-        ).join('');
-
-        card.innerHTML = `
-          <div>
-            <div class="aspect-video w-full bg-black border-b border-zinc-800">
-              <iframe
-                class="h-full w-full"
-                src="https://www.youtube.com/embed/${demo.youtubeId}?rel=0&modestbranding=1"
-                title="${demo.title[currentLang]}"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-              </iframe>
-            </div>
-
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-[11px] font-semibold tracking-wider text-emerald-400">${demo.category[currentLang]}</span>
-                <a href="${demo.youtubeWatchUrl}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-zinc-400 hover:text-emerald-400 transition">YouTube ↗</a>
-              </div>
-              <h3 class="font-display text-xl font-bold text-white">${demo.title[currentLang]}</h3>
-              <p class="text-sm leading-relaxed text-zinc-400">${demo.description[currentLang]}</p>
-            </div>
-          </div>
-
-          <div class="px-6 pb-6 flex flex-wrap gap-1.5">
-            ${tagsHtml}
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function renderCommercial() {
-      const grid = document.getElementById('commercial-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      SITE_CONFIG.commercial.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = "rounded-2xl border border-zinc-800 bg-surface p-6 space-y-3";
-        card.innerHTML = `
-          <h3 class="font-display text-lg font-bold text-white">${item.title[currentLang]}</h3>
-          <p class="font-mono text-xs text-blue-400">${item.subtitle[currentLang]}</p>
-          <p class="text-sm leading-relaxed text-zinc-400">${item.description[currentLang]}</p>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
-
-      const label = document.getElementById('midi-btn-label');
-      if (label) {
-        label.textContent = midiSoundEnabled ? I18N[lang].midi_on : I18N[lang].midi_off;
-      }
-
-      const btnPt = document.getElementById('btn-pt');
-      const btnEn = document.getElementById('btn-en');
-      if (lang === 'pt') {
-        btnPt.className = "rounded-md px-2 py-1 font-semibold bg-emerald-500 text-zinc-950 transition";
-        btnEn.className = "rounded-md px-2 py-1 text-zinc-400 hover:text-zinc-100 transition";
-      } else {
-        btnEn.className = "rounded-md px-2 py-1 font-semibold bg-emerald-500 text-zinc-950 transition";
-        btnPt.className = "rounded-md px-2 py-1 text-zinc-400 hover:text-zinc-100 transition";
-      }
-
-      renderDemos();
-      renderCommercial();
+    function jumpToStage(stageIndex) {
+      const track = document.getElementById('scroll-track');
+      if (!track) return;
+      const maxScroll = track.offsetHeight - window.innerHeight;
+      const targetY = (stageIndex / 3) * maxScroll;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
     }
 
     function copyEmail() {
-      navigator.clipboard.writeText(SITE_CONFIG.email);
+      navigator.clipboard.writeText("ismailealans@gmail.com");
       const label = document.getElementById('email-label');
       if (label) {
-        label.textContent = currentLang === 'pt' ? 'E-mail copiado!' : 'Email copied!';
+        label.textContent = "E-mail copiado!";
         label.classList.add('text-emerald-400');
         setTimeout(() => {
-          label.textContent = currentLang === 'pt' ? 'E-mail (clique para copiar)' : 'Email (click to copy)';
+          label.textContent = "E-mail (clique para copiar)";
           label.classList.remove('text-emerald-400');
         }, 2500);
       }
     }
 
-    window.addEventListener('scroll', handleMidiScroll, { passive: true });
-    window.addEventListener('DOMContentLoaded', () => {
-      setLanguage('pt');
-      handleMidiScroll();
+    // Auto-ducking: silencia a trilha de fundo do site quando o usuário clica nos iframes do YouTube
+    window.addEventListener('blur', () => {
+      if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+        isVideoPlaying = true;
+      }
     });
+    window.addEventListener('focus', () => {
+      isVideoPlaying = false;
+    });
+
+    // Suporte também para setas do teclado (← / →)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') window.scrollBy({ top: 180, behavior: 'smooth' });
+      if (e.key === 'ArrowLeft') window.scrollBy({ top: -180, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', updateWorldCamera, { passive: true });
   </script>
 </body>
 </html>
