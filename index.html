@@ -132,8 +132,8 @@
       <span class="pixel-note pixel-note-1 absolute -right-2 top-10 font-mono text-base font-bold text-cyan-300">♪</span>
       <span class="pixel-note pixel-note-2 absolute -right-5 top-6 font-mono text-lg font-bold text-fuchsia-400">♫</span>
 
-      <!-- Canvas Pixel Art (32x40 pixels escalado com nitidez) -->
-      <canvas id="pixel-char-canvas" width="32" height="40" class="pixel-canvas h-36 w-28 sm:h-44 sm:w-36 drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)]"></canvas>
+      <!-- Sprite Pixel Art (PNG transparente nítido) -->
+      <img id="pixel-char-img" src="sprites/walk-1.png" alt="Ismaile Pixel Character" class="pixel-canvas h-40 w-40 sm:h-48 sm:w-48 object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)] transition-transform duration-150" />
     </div>
   </div>
 
@@ -318,376 +318,28 @@
     let bgmPlaying = false;
     let bgmTimer = null;
 
-    // Paleta fiel à referência pixel art (cabelo/barba escuros, moletom teal, jeans rasgado, teclado MIDI)
-    const PALETTE = {
-      '.': null,
-      'o': '#110e1c', // contorno escuro
-      'h': '#1e1b2e', // cabelo e barba
-      'H': '#373252', // brilho do cabelo
-      's': '#f1c29b', // pele
-      'S': '#d69c72', // sombra pele
-      'e': '#090714', // pupila
-      'W': '#ffffff', // brilho/esclera do olho
-      't': '#2a9d8f', // moletom teal
-      'T': '#48cae4', // brilho moletom
-      'd': '#1b6b63', // sombra moletom
-      'w': '#f4f4f5', // camiseta branca / teclas brancas / sola
-      'j': '#3b5998', // jeans azul
-      'J': '#243b6b', // sombra jeans
-      'r': '#8cb3e8', // detalhe rasgado do jeans
-      'b': '#1e293b', // tênis / teclas pretas
-      'k': '#cbd5e1', // corpo do teclado MIDI
-      'K': '#64748b', // sombra do teclado
-      'n': '#38bdf8', // LED cyan
-      'p': '#f43f5e', // LED rosa
-      'a': '#18182b', // amp / banco
-      'g': 'rgba(0,0,0,0.45)' // sombra no chão
-    };
-
-    // Frames pré-gravados (32x40 pixels)
-    const SPRITES = {
-      // 0. ESCORADO NO NOME (topo da página)
-      lean: [
-        "...........oooooooo.............",
-        "..........ohhhhhhhho............",
-        ".........ohHHhhhhHHho...........",
-        ".........ohhhhhhhhhho...........",
-        "........ohhsssssssshhho.........",
-        "........ohhsWeWWesWhhho.........",
-        "........ohhsseeeesshhho.........",
-        "........ohhssSSSSsshhho.........",
-        "........ohhhshhhhsahhho.........",
-        "........ohhhhhhhhhhhhho.........",
-        ".........ohhhhhhhhhhho..........",
-        "..........ooohhhhhooo...........",
-        ".........ootttwwwtttoo..........",
-        "........otTTttwwwttTTtoooooo....",
-        ".......otTttttwwwtttttTTTttto...",
-        "......ottttttwwwwwttttttssso....",
-        ".....okkkkktdwwwwwdtttttooo.....",
-        "....okwbwbkddwwwwwdttto.........",
-        "...okwwwwwkddwwwwwdtto..........",
-        "...okKKKKKkddtttttto............",
-        "....oooooo.ottttttto............",
-        "...........ojjjjjjjo............",
-        "..........ojjjJJjjjjo...........",
-        "..........ojjrJJjjjjo...........",
-        "..........ojjjJJjrjjo...........",
-        "..........oJJjooojjjo...........",
-        "...........ojjo.ojjjo...........",
-        "...........ojjooojjjo...........",
-        "...........orjjjjjJjo...........",
-        "............ojjjjjjjo...........",
-        "............oJJjojjjo...........",
-        "............ojjoojjjo...........",
-        "...........obbo.obbo............",
-        "..........obwbo.obwbo...........",
-        "..........oooo..oooo............",
-        ".........gggggggggggg...........",
-        "................................",
-        "................................",
-        "................................",
-        "................................"
-      ],
-
-      // 1. WALK DOWN (TOP-DOWN LOOKING UP) - 4 frames pré-gravados
-      walkDown: [
-        // Frame 0: Passo esquerdo à frente, olhando para cima
-        [
-          "...........oooooooo.............",
-          "..........ohhhhhhhho............",
-          ".........ohHHhhhhHHho...........",
-          ".........ohsWeWeWssho...........",
-          "........ohhsseeeesshho..........",
-          "........ohhsSSSSSSshho..........",
-          "........ohhshhhhhhshho..........",
-          ".........ohhhhhhhhhho...........",
-          "..........ooohhhhooo............",
-          ".........ootttwwtttoo...........",
-          "........otTTttwwttTTto..........",
-          ".......otTttttwwttttTto.........",
-          "......ottttttdwwdtttttto........",
-          ".....okkkkkkkdwwdttttsto........",
-          "....oknppppkkdwwdtttto..........",
-          "....okwbwbwbkdttdtttto..........",
-          "....okwwwwwwkdttdttto...........",
-          "....okKKKKKKkdttdttto...........",
-          ".....oooooooo.dttdtsto..........",
-          "...........ojjjjjjjjo...........",
-          "..........ojjjJooJjjjo..........",
-          "..........ojjrJ..Jjrjo..........",
-          "..........ojjjJ..Jjjjo..........",
-          "..........oJJjo..oJJjo..........",
-          "..........ojjjo...ojjjo.........",
-          "..........obbo....obbo..........",
-          "..........owwo....owwo..........",
-          "..........oooo....oooo..........",
-          ".........gggggggggggggg.........",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................"
-        ],
-        // Frame 1: Passagem central (corpo desce 1px - bob natural)
-        [
-          "................................",
-          "...........oooooooo.............",
-          "..........ohhhhhhhho............",
-          ".........ohHHhhhhHHho...........",
-          ".........ohsWeWeWssho...........",
-          "........ohhsseeeesshho..........",
-          "........ohhsSSSSSSshho..........",
-          "........ohhshhhhhhshho..........",
-          ".........ohhhhhhhhhho...........",
-          "..........ooohhhhooo............",
-          ".........ootttwwtttoo...........",
-          "........otTTttwwttTTto..........",
-          ".......otTttttwwttttTto.........",
-          "......ottttttdwwdtttttto........",
-          ".....okkkkkkkdwwdttttsto........",
-          "....oknppppkkdwwdtttto..........",
-          "....okwbwbwbkdttdtttto..........",
-          "....okwwwwwwkdttdttto...........",
-          "....okKKKKKKkdttdttto...........",
-          ".....oooooooo.ojjjjjo...........",
-          "..........ojjjJooJjjjo..........",
-          "..........ojjrJ..Jjjjo..........",
-          "..........ojjjJ..Jjrjo..........",
-          "..........oJJjo..oJJjo..........",
-          "..........ojjjo..ojjjo..........",
-          "..........obbo....obbo..........",
-          "..........owwo....owwo..........",
-          "..........oooo....oooo..........",
-          ".........gggggggggggggg.........",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................"
-        ],
-        // Frame 2: Passo direito à frente, olhando para cima
-        [
-          "...........oooooooo.............",
-          "..........ohhhhhhhho............",
-          ".........ohHHhhhhHHho...........",
-          ".........ohsWeWeWssho...........",
-          "........ohhsseeeesshho..........",
-          "........ohhsSSSSSSshho..........",
-          "........ohhshhhhhhshho..........",
-          ".........ohhhhhhhhhho...........",
-          "..........ooohhhhooo............",
-          ".........ootttwwtttoo...........",
-          "........otTTttwwttTTto..........",
-          ".......otTttttwwttttTto.........",
-          "......ottttttdwwdtttttto........",
-          ".....okkkkkkkdwwdttttsto........",
-          "....oknppppkkdwwdtttto..........",
-          "....okwbwbwbkdttdtttto..........",
-          "....okwwwwwwkdttdttto...........",
-          "....okKKKKKKkdttdttto...........",
-          ".....oooooooo.dttdtsto..........",
-          "...........ojjjjjjjjo...........",
-          "..........ojjjJooJjjjo..........",
-          "..........ojjjJ..Jjrjo..........",
-          "..........ojjrJ..Jjjjo..........",
-          "..........oJJjo..oJJjo..........",
-          ".........ojjjo....ojjjo.........",
-          ".........obbo.....obbo..........",
-          ".........owwo.....owwo..........",
-          ".........oooo.....oooo..........",
-          "........ggggggggggggggg.........",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................"
-        ],
-        // Frame 3: Passagem central 2 (bob natural 1px)
-        [
-          "................................",
-          "...........oooooooo.............",
-          "..........ohhhhhhhho............",
-          ".........ohHHhhhhHHho...........",
-          ".........ohsWeWeWssho...........",
-          "........ohhsseeeesshho..........",
-          "........ohhsSSSSSSshho..........",
-          "........ohhshhhhhhshho..........",
-          ".........ohhhhhhhhhho...........",
-          "..........ooohhhhooo............",
-          ".........ootttwwtttoo...........",
-          "........otTTttwwttTTto..........",
-          ".......otTttttwwttttTto.........",
-          "......ottttttdwwdtttttto........",
-          ".....okkkkkkkdwwdttttsto........",
-          "....oknppppkkdwwdtttto..........",
-          "....okwbwbwbkdttdtttto..........",
-          "....okwwwwwwkdttdttto...........",
-          "....okKKKKKKkdttdttto...........",
-          ".....oooooooo.ojjjjjo...........",
-          "..........ojjjJooJjjjo..........",
-          "..........ojjjJ..Jjjjo..........",
-          "..........ojjrJ..Jjrjo..........",
-          "..........oJJjo..oJJjo..........",
-          "..........ojjjo..ojjjo..........",
-          "..........obbo....obbo..........",
-          "..........owwo....owwo..........",
-          "..........oooo....oooo..........",
-          ".........gggggggggggggg.........",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................"
-        ]
-      ],
-
-      // 2. SENTADO TOCANDO AO LADO DOS VÍDEOS - 2 frames
-      sitPlay: [
-        [
-          "...........oooooooo.............",
-          "..........ohhhhhhhho............",
-          ".........ohHHhhhhHHho...........",
-          ".........ohhhhhhhhhho...........",
-          "........ohhsssssssshhho.........",
-          "........ohhsWeWWesWhhho.........",
-          "........ohhsseeeesshhho.........",
-          "........ohhssSSSSsshhho.........",
-          "........ohhhshhhhshhhho.........",
-          ".........ohhhhhhhhhhho..........",
-          "..........ooohhhhhooo...........",
-          ".........ootttwwwtttoo..........",
-          "........otTTttwwwttTTto.........",
-          ".......otttttwwwwwttttto........",
-          "......otttttdwwwwwdttttto.......",
-          ".....okkkkkkkknpnkkkkkkkko......",
-          ".....okwbwbwbwbwbwbwbwbwko......",
-          ".....okwwwwwwwwwwwwwwwwwko......",
-          ".....okKKKKssoooossKKKKKko......",
-          "......ooooooojjjjjoooooo........",
-          ".......oaaaaajjjjjaaaaao........",
-          ".......oananaojjjoananao........",
-          ".......oaaaaaojjjoaaaaao........",
-          ".......oaaaaaoooaoaaaaao........",
-          "........obbo.......obbo.........",
-          "........owwo.......owwo.........",
-          "........oooo.......oooo.........",
-          "......gggggggggggggggggggg......",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................"
-        ],
-        [
-          "................................",
-          "...........oooooooo.............",
-          "..........ohhhhhhhho............",
-          ".........ohHHhhhhHHho...........",
-          ".........ohhhhhhhhhho...........",
-          "........ohhsssssssshhho.........",
-          "........ohhsWeWWesWhhho.........",
-          "........ohhsseeeesshhho.........",
-          "........ohhssSSSSsshhho.........",
-          "........ohhhshhhhshhhho.........",
-          ".........ohhhhhhhhhhho..........",
-          "..........ooohhhhhooo...........",
-          ".........ootttwwwtttoo..........",
-          "........otTTttwwwttTTto.........",
-          ".......otttttwwwwwttttto........",
-          "......otttttdwwwwwdttttto.......",
-          ".....okkkkkkkknpnkkkkkkkko......",
-          ".....okwbwbwbwbwbwbwbwbwko......",
-          ".....okwwwwwwwwwwwwwwwwwko......",
-          ".....okKKKKssoooossKKKKKko......",
-          "......ooooooojjjjjoooooo........",
-          ".......oaaaaajjjjjaaaaao........",
-          ".......oananaojjjoananao........",
-          ".......oaaaaaojjjoaaaaao........",
-          ".......oaaaaaoooaoaaaaao........",
-          "........obbo.......obbo.........",
-          "........owwo.......owwo.........",
-          "........oooo.......oooo.........",
-          "......gggggggggggggggggggg......",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................",
-          "................................"
-        ]
-      ]
-    };
-
-    const canvas = document.getElementById('pixel-char-canvas');
-    const ctx = canvas ? canvas.getContext('2d') : null;
-    let lastDrawnKey = '';
+    const WALK_FRAMES = ['sprites/walk-1.png', 'sprites/walk-2.png'];
+    const charImg = document.getElementById('pixel-char-img');
+    let currentFrameSrc = '';
     let playGrooveTimer = null;
-    let playFrame = 0;
+    let grooveStep = 0;
 
-    function drawSprite(grid) {
-      if (!ctx || !grid) return;
-      ctx.clearRect(0, 0, 32, 40);
-      for (let y = 0; y < grid.length; y++) {
-        const row = grid[y];
-        for (let x = 0; x < row.length; x++) {
-          const color = PALETTE[row[x]];
-          if (color) {
-            ctx.fillStyle = color;
-            ctx.fillRect(x, y, 1, 1);
-          }
+    function setCharSprite(src, transformCss = 'translateY(0px)') {
+      if (charImg) {
+        if (currentFrameSrc !== src) {
+          currentFrameSrc = src;
+          charImg.src = src;
         }
+        charImg.style.transform = transformCss;
       }
-    }
-
-    function setSpriteState(key, grid) {
-      if (lastDrawnKey === key) return;
-      lastDrawnKey = key;
-      drawSprite(grid);
     }
 
     function startGrooveLoop() {
       if (playGrooveTimer) return;
       playGrooveTimer = setInterval(() => {
-        playFrame = (playFrame + 1) % 2;
-        setSpriteState(`sit-${playFrame}`, SPRITES.sitPlay[playFrame]);
-      }, 340);
+        grooveStep = (grooveStep + 1) % 2;
+        setCharSprite(WALK_FRAMES[grooveStep], grooveStep === 0 ? 'translateY(0px)' : 'translateY(-4px)');
+      }, 360);
     }
 
     function stopGrooveLoop() {
@@ -728,30 +380,30 @@
       });
 
       if (scrollY < 24 && heroName) {
-        // MODO TOPO: Escorado à esquerda do bloco "ISMAILE / SOUND WORLD" sem cobrir letras ou pills
+        // MODO TOPO: Escorado à esquerda do bloco "ISMAILE / SOUND WORLD"
         stopGrooveLoop();
         state.classList.remove('char-playing');
         const h1El = heroName.parentElement || heroName;
         const h1Rect = h1El.getBoundingClientRect();
-        const charWidth = winW >= 640 ? 144 : 112;
+        const charWidth = winW >= 640 ? 192 : 160;
         const targetLeft = Math.max(8, h1Rect.left - charWidth * 0.92);
-        const targetTop = Math.max(96, h1Rect.top - (winW >= 640 ? 18 : 10));
+        const targetTop = Math.max(96, h1Rect.top - (winW >= 640 ? 22 : 12));
 
         rig.style.left = `${targetLeft}px`;
         rig.style.top = `${targetTop}px`;
         rig.style.bottom = 'auto';
         rig.style.transform = 'translateX(0)';
 
-        setSpriteState('lean', SPRITES.lean);
+        setCharSprite(WALK_FRAMES[0], 'translateY(0px)');
         badge.textContent = 'SMY • CHILLING AT TOP';
         badge.className = "mb-1 rounded-full border border-cyan-400/40 bg-zinc-950/90 px-2.5 py-0.5 font-mono text-[10px] text-cyan-300 shadow-lg whitespace-nowrap";
       } else if (activeDemo) {
-        // MODO VÍDEO: Senta ao lado do card e toca o teclado
+        // MODO VÍDEO: Ao lado do card curtindo/tocando
         state.classList.add('char-playing');
         if (winW >= 1024) {
           rig.style.left = '18%';
           rig.style.top = 'auto';
-          rig.style.bottom = '24%';
+          rig.style.bottom = '22%';
           rig.style.transform = 'translateX(-50%)';
           badge.textContent = activeDemo === 'kitten' ? '♪ TOCANDO: KITTEN STAGE 1' : '♪ TOCANDO: BUBBLES CALM';
         } else {
@@ -764,14 +416,14 @@
         badge.className = "mb-1 rounded-full border border-emerald-400/60 bg-zinc-950/95 px-3 py-0.5 font-mono text-[10px] text-emerald-300 shadow-lg whitespace-nowrap";
         startGrooveLoop();
       } else {
-        // MODO SCROLL: Caminhando para baixo (top-down olhando para cima) pelo corredor esquerdo livre
+        // MODO SCROLL: Caminhando para baixo pelo corredor esquerdo livre
         stopGrooveLoop();
         state.classList.remove('char-playing');
 
         if (winW >= 1024) {
           rig.style.left = '14%';
           rig.style.top = 'auto';
-          rig.style.bottom = '24%';
+          rig.style.bottom = '22%';
           rig.style.transform = 'translateX(-50%)';
         } else {
           rig.style.left = '16%';
@@ -780,8 +432,9 @@
           rig.style.transform = 'translateX(-50%)';
         }
 
-        const frameIndex = Math.floor(scrollY / 28) % SPRITES.walkDown.length;
-        setSpriteState(`walkDown-${frameIndex}`, SPRITES.walkDown[frameIndex]);
+        const step = Math.floor(scrollY / 32) % 2;
+        const bob = step === 0 ? 'translateY(0px)' : 'translateY(-4px)';
+        setCharSprite(WALK_FRAMES[step], bob);
         badge.textContent = 'SMY • WALKING & EXPLORING';
         badge.className = "mb-1 rounded-full border border-violet-400/50 bg-zinc-950/90 px-2.5 py-0.5 font-mono text-[10px] text-violet-200 shadow-lg whitespace-nowrap";
       }
