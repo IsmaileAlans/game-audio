@@ -34,59 +34,29 @@
       text-shadow: 0 0 24px rgba(139, 92, 246, 0.65), 0 0 48px rgba(56, 189, 248, 0.35);
     }
 
-    /* Animações do Personagem Músico (SVG) */
-    @keyframes floatIdle {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-    .char-floating {
-      animation: floatIdle 2.6s ease-in-out infinite;
-    }
-
-    @keyframes headGroove {
-      0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(4deg) translateY(3px); }
-    }
-    .char-playing .char-head {
-      transform-origin: 100px 72px;
-      animation: headGroove 0.55s ease-in-out infinite;
+    /* Personagem Pixel Art (renderização nítida sem borrão) */
+    .pixel-canvas {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
 
-    @keyframes playLeftHand {
-      0%, 100% { transform: translate(0px, 0px); }
-      50% { transform: translate(6px, -4px); }
+    @keyframes floatPixelNote {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(14px, -36px) scale(1.1); opacity: 0; }
     }
-    @keyframes playRightHand {
-      0%, 100% { transform: translate(0px, -3px); }
-      50% { transform: translate(-7px, 3px); }
-    }
-    .char-playing .hand-left {
-      animation: playLeftHand 0.32s ease-in-out infinite;
-    }
-    .char-playing .hand-right {
-      animation: playRightHand 0.28s ease-in-out infinite;
-    }
-
-    @keyframes floatNote {
-      0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
-      30% { opacity: 1; }
-      100% { transform: translate(18px, -48px) scale(1.15); opacity: 0; }
-    }
-    .music-note {
+    .pixel-note {
       opacity: 0;
+      pointer-events: none;
     }
-    .char-playing .music-note-1 {
-      animation: floatNote 1.4s ease-out infinite;
+    .char-playing .pixel-note-1 {
+      animation: floatPixelNote 1.3s steps(6, end) infinite;
     }
-    .char-playing .music-note-2 {
-      animation: floatNote 1.4s ease-out 0.7s infinite;
+    .char-playing .pixel-note-2 {
+      animation: floatPixelNote 1.3s steps(6, end) 0.65s infinite;
     }
-
-    /* Pernas dobradas quando senta ao lado do vídeo */
-    .legs-standing { display: block; }
-    .legs-sitting { display: none; }
-    .char-sitting .legs-standing { display: none; }
-    .char-sitting .legs-sitting { display: block; }
   </style>
 </head>
 <body class="antialiased selection:bg-violet-500/30 selection:text-violet-200">
@@ -149,98 +119,21 @@
     </div>
   </div>
 
-  <!-- PERSONAGEM MÚSICO ARTICULADO (BARBA, CABELO COMPRIDO AMARRADO E SINTETIZADOR) -->
-  <!-- Fica centralizado no topo, desliza para o lado do vídeo e senta tocando o synth quando o vídeo entra na tela -->
-  <div id="character-rig" class="pointer-events-none fixed z-30 transition-all duration-700 ease-out left-1/2 -translate-x-1/2 bottom-16 sm:bottom-20">
-    <div id="character-state" class="char-floating relative flex flex-col items-center">
+  <!-- PERSONAGEM PIXEL ART TOP-DOWN COM TECLADO EMBAIXO DO BRAÇO -->
+  <!-- No topo: escorado no nome ISMAILE | No scroll: caminha olhando para cima | Nos vídeos: senta e toca -->
+  <div id="character-rig" class="pointer-events-none fixed z-30 transition-[left,top,bottom] duration-500 ease-out" style="left: 50%; top: 140px; transform: translateX(-50%);">
+    <div id="character-state" class="relative flex flex-col items-center">
       <!-- Badge de status acima do personagem -->
-      <div id="char-badge" class="mb-1 rounded-full border border-cyan-400/40 bg-zinc-950/90 px-2.5 py-0.5 font-mono text-[10px] text-cyan-300 shadow-lg">
+      <div id="char-badge" class="mb-1 rounded-full border border-cyan-400/40 bg-zinc-950/90 px-2.5 py-0.5 font-mono text-[10px] text-cyan-300 shadow-lg whitespace-nowrap">
         SMY • SYNTH EXPLORER
       </div>
 
-      <!-- ILUSTRAÇÃO VETORIAL ESTILIZADA (ESTILO DISCO DUNGEON) -->
-      <svg class="h-44 w-44 sm:h-52 sm:w-52 drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]" viewBox="0 0 200 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Notas musicais neon animadas quando toca -->
-        <text x="148" y="55" fill="#38bdf8" font-family="monospace" font-size="16" font-weight="bold" class="music-note music-note-1">♪</text>
-        <text x="164" y="38" fill="#c084fc" font-family="monospace" font-size="18" font-weight="bold" class="music-note music-note-2">♫</text>
+      <!-- Notas musicais pixeladas quando toca ao lado do vídeo -->
+      <span class="pixel-note pixel-note-1 absolute -right-2 top-10 font-mono text-base font-bold text-cyan-300">♪</span>
+      <span class="pixel-note pixel-note-2 absolute -right-5 top-6 font-mono text-lg font-bold text-fuchsia-400">♫</span>
 
-        <!-- Banco / Amp luminoso que aparece quando o personagem senta -->
-        <g class="legs-sitting">
-          <rect x="64" y="152" width="72" height="36" rx="6" fill="#18182b" stroke="#6366f1" stroke-width="2.5" />
-          <circle cx="82" cy="170" r="9" fill="#090714" stroke="#38bdf8" stroke-width="2" />
-          <circle cx="118" cy="170" r="9" fill="#090714" stroke="#38bdf8" stroke-width="2" />
-        </g>
-
-        <!-- Coque / Cabelo comprido amarrado para trás -->
-        <g class="char-head">
-          <!-- Rabo de cavalo / coque atrás da cabeça -->
-          <path d="M74 42 C 54 34, 46 52, 56 66 C 62 74, 72 68, 76 58 Z" fill="#1e1b2e" stroke="#090714" stroke-width="2.5" />
-          <!-- Elástico / amarração do cabelo -->
-          <rect x="70" y="45" width="6" height="12" rx="3" fill="#38bdf8" />
-
-          <!-- Capa / Manto estilo guerreiro synth (vermelho/vinho como a referência, com detalhe neon) -->
-          <path d="M64 84 L 46 144 L 154 144 L 136 84 Z" fill="#9f1239" stroke="#090714" stroke-width="3" stroke-linejoin="round" />
-          <path d="M74 84 L 66 142 L 134 142 L 126 84 Z" fill="#be123c" />
-          <!-- Cristal / Medalhão sônico no peito -->
-          <ellipse cx="100" cy="102" rx="7" ry="10" fill="#38bdf8" stroke="#090714" stroke-width="2" />
-
-          <!-- Cabeça -->
-          <rect x="76" y="34" width="48" height="48" rx="20" fill="#f1c29b" stroke="#090714" stroke-width="3" />
-
-          <!-- Cabelo frontal penteado para trás -->
-          <path d="M75 52 C 75 30, 125 30, 125 52 C 120 40, 82 40, 75 52 Z" fill="#1e1b2e" stroke="#090714" stroke-width="2.5" />
-
-          <!-- Sobrancelhas e Olhos expressivos -->
-          <path d="M85 52 L 94 54" stroke="#090714" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M115 52 L 106 54" stroke="#090714" stroke-width="2.5" stroke-linecap="round" />
-          <circle cx="90" cy="58" r="3" fill="#090714" />
-          <circle cx="110" cy="58" r="3" fill="#090714" />
-
-          <!-- Barba cheia estilizada -->
-          <path d="M76 62 C 76 82, 90 89, 100 89 C 110 89, 124 82, 124 62 C 118 68, 110 66, 100 66 C 90 66, 82 68, 76 62 Z" fill="#1e1b2e" stroke="#090714" stroke-width="2.5" />
-          <!-- Bigode / boca -->
-          <path d="M91 71 Q 100 68 109 71" stroke="#312e47" stroke-width="2" stroke-linecap="round" />
-
-          <!-- Fones de ouvido de estúdio -->
-          <rect x="69" y="46" width="8" height="20" rx="4" fill="#38bdf8" stroke="#090714" stroke-width="2" />
-          <rect x="123" y="46" width="8" height="20" rx="4" fill="#38bdf8" stroke="#090714" stroke-width="2" />
-        </g>
-
-        <!-- Pernas em pé / flutuando (modo scroll) -->
-        <g class="legs-standing">
-          <path d="M84 144 L 82 178 L 92 178 L 95 144 Z" fill="#1e1b4b" stroke="#090714" stroke-width="2.5" />
-          <path d="M105 144 L 108 178 L 118 178 L 116 144 Z" fill="#1e1b4b" stroke="#090714" stroke-width="2.5" />
-        </g>
-
-        <!-- Pernas dobradas (modo sentado tocando ao lado do vídeo) -->
-        <g class="legs-sitting">
-          <path d="M78 142 L 72 166 L 86 166 L 90 142 Z" fill="#1e1b4b" stroke="#090714" stroke-width="2.5" />
-          <path d="M110 142 L 114 166 L 128 166 L 122 142 Z" fill="#1e1b4b" stroke="#090714" stroke-width="2.5" />
-        </g>
-
-        <!-- SINTETIZADOR PORTÁTIL (KEYTAR / SYNTH) NAS MÃOS -->
-        <g id="synth-instrument">
-          <!-- Alça do sintetizador -->
-          <line x1="78" y1="86" x2="132" y2="124" stroke="#38bdf8" stroke-width="3" />
-          <!-- Corpo do sintetizador -->
-          <rect x="52" y="114" width="96" height="26" rx="5" transform="rotate(-6 100 127)" fill="#18181b" stroke="#38bdf8" stroke-width="2.5" />
-          <!-- Teclas brancas e pretas -->
-          <rect x="60" y="123" width="76" height="11" rx="2" transform="rotate(-6 100 127)" fill="#f4f4f5" />
-          <rect x="66" y="123" width="5" height="6" transform="rotate(-6 100 127)" fill="#090714" />
-          <rect x="76" y="123" width="5" height="6" transform="rotate(-6 100 127)" fill="#090714" />
-          <rect x="92" y="123" width="5" height="6" transform="rotate(-6 100 127)" fill="#090714" />
-          <rect x="102" y="123" width="5" height="6" transform="rotate(-6 100 127)" fill="#090714" />
-          <rect x="112" y="123" width="5" height="6" transform="rotate(-6 100 127)" fill="#090714" />
-          <!-- Knobs / LEDs do synth -->
-          <circle cx="64" cy="118" r="2.5" fill="#ec4899" />
-          <circle cx="72" cy="117" r="2.5" fill="#10b981" />
-          <circle cx="80" cy="116" r="2.5" fill="#38bdf8" />
-        </g>
-
-        <!-- Mãos articuladas que tocam as teclas -->
-        <circle cx="78" cy="126" r="6.5" fill="#f1c29b" stroke="#090714" stroke-width="2.5" class="hand-left" />
-        <circle cx="118" cy="122" r="6.5" fill="#f1c29b" stroke="#090714" stroke-width="2.5" class="hand-right" />
-      </svg>
+      <!-- Canvas Pixel Art (32x40 pixels escalado com nitidez) -->
+      <canvas id="pixel-char-canvas" width="32" height="40" class="pixel-canvas h-36 w-28 sm:h-44 sm:w-36 drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)]"></canvas>
     </div>
   </div>
 
@@ -255,7 +148,7 @@
         </span>
 
         <h1 class="neon-title font-display text-5xl font-bold uppercase tracking-tight text-white sm:text-7xl leading-none">
-          ISMAILE<br/>
+          <span id="hero-name" class="inline-block">ISMAILE</span><br/>
           <span class="bg-gradient-to-r from-cyan-300 via-violet-300 to-fuchsia-400 bg-clip-text text-transparent">
             SOUND WORLD
           </span>
@@ -419,11 +312,390 @@
 
   </main>
 
-  <!-- SCRIPT DE PARALLAX, POSE DO PERSONAGEM AO LADO DOS VÍDEOS E SOM AMBIENTE -->
+  <!-- SCRIPT DE PARALLAX, PERSONAGEM PIXEL ART TOP-DOWN E SOM AMBIENTE -->
   <script>
     let audioCtx = null;
     let bgmPlaying = false;
     let bgmTimer = null;
+
+    // Paleta fiel à referência pixel art (cabelo/barba escuros, moletom teal, jeans rasgado, teclado MIDI)
+    const PALETTE = {
+      '.': null,
+      'o': '#110e1c', // contorno escuro
+      'h': '#1e1b2e', // cabelo e barba
+      'H': '#373252', // brilho do cabelo
+      's': '#f1c29b', // pele
+      'S': '#d69c72', // sombra pele
+      'e': '#090714', // pupila
+      'W': '#ffffff', // brilho/esclera do olho
+      't': '#2a9d8f', // moletom teal
+      'T': '#48cae4', // brilho moletom
+      'd': '#1b6b63', // sombra moletom
+      'w': '#f4f4f5', // camiseta branca / teclas brancas / sola
+      'j': '#3b5998', // jeans azul
+      'J': '#243b6b', // sombra jeans
+      'r': '#8cb3e8', // detalhe rasgado do jeans
+      'b': '#1e293b', // tênis / teclas pretas
+      'k': '#cbd5e1', // corpo do teclado MIDI
+      'K': '#64748b', // sombra do teclado
+      'n': '#38bdf8', // LED cyan
+      'p': '#f43f5e', // LED rosa
+      'a': '#18182b', // amp / banco
+      'g': 'rgba(0,0,0,0.45)' // sombra no chão
+    };
+
+    // Frames pré-gravados (32x40 pixels)
+    const SPRITES = {
+      // 0. ESCORADO NO NOME (topo da página)
+      lean: [
+        "...........oooooooo.............",
+        "..........ohhhhhhhho............",
+        ".........ohHHhhhhHHho...........",
+        ".........ohhhhhhhhhho...........",
+        "........ohhsssssssshhho.........",
+        "........ohhsWeWWesWhhho.........",
+        "........ohhsseeeesshhho.........",
+        "........ohhssSSSSsshhho.........",
+        "........ohhhshhhhsahhho.........",
+        "........ohhhhhhhhhhhhho.........",
+        ".........ohhhhhhhhhhho..........",
+        "..........ooohhhhhooo...........",
+        ".........ootttwwwtttoo..........",
+        "........otTTttwwwttTTtoooooo....",
+        ".......otTttttwwwtttttTTTttto...",
+        "......ottttttwwwwwttttttssso....",
+        ".....okkkkktdwwwwwdtttttooo.....",
+        "....okwbwbkddwwwwwdttto.........",
+        "...okwwwwwkddwwwwwdtto..........",
+        "...okKKKKKkddtttttto............",
+        "....oooooo.ottttttto............",
+        "...........ojjjjjjjo............",
+        "..........ojjjJJjjjjo...........",
+        "..........ojjrJJjjjjo...........",
+        "..........ojjjJJjrjjo...........",
+        "..........oJJjooojjjo...........",
+        "...........ojjo.ojjjo...........",
+        "...........ojjooojjjo...........",
+        "...........orjjjjjJjo...........",
+        "............ojjjjjjjo...........",
+        "............oJJjojjjo...........",
+        "............ojjoojjjo...........",
+        "...........obbo.obbo............",
+        "..........obwbo.obwbo...........",
+        "..........oooo..oooo............",
+        ".........gggggggggggg...........",
+        "................................",
+        "................................",
+        "................................",
+        "................................"
+      ],
+
+      // 1. WALK DOWN (TOP-DOWN LOOKING UP) - 4 frames pré-gravados
+      walkDown: [
+        // Frame 0: Passo esquerdo à frente, olhando para cima
+        [
+          "...........oooooooo.............",
+          "..........ohhhhhhhho............",
+          ".........ohHHhhhhHHho...........",
+          ".........ohsWeWeWssho...........",
+          "........ohhsseeeesshho..........",
+          "........ohhsSSSSSSshho..........",
+          "........ohhshhhhhhshho..........",
+          ".........ohhhhhhhhhho...........",
+          "..........ooohhhhooo............",
+          ".........ootttwwtttoo...........",
+          "........otTTttwwttTTto..........",
+          ".......otTttttwwttttTto.........",
+          "......ottttttdwwdtttttto........",
+          ".....okkkkkkkdwwdttttsto........",
+          "....oknppppkkdwwdtttto..........",
+          "....okwbwbwbkdttdtttto..........",
+          "....okwwwwwwkdttdttto...........",
+          "....okKKKKKKkdttdttto...........",
+          ".....oooooooo.dttdtsto..........",
+          "...........ojjjjjjjjo...........",
+          "..........ojjjJooJjjjo..........",
+          "..........ojjrJ..Jjrjo..........",
+          "..........ojjjJ..Jjjjo..........",
+          "..........oJJjo..oJJjo..........",
+          "..........ojjjo...ojjjo.........",
+          "..........obbo....obbo..........",
+          "..........owwo....owwo..........",
+          "..........oooo....oooo..........",
+          ".........gggggggggggggg.........",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        // Frame 1: Passagem central (corpo desce 1px - bob natural)
+        [
+          "................................",
+          "...........oooooooo.............",
+          "..........ohhhhhhhho............",
+          ".........ohHHhhhhHHho...........",
+          ".........ohsWeWeWssho...........",
+          "........ohhsseeeesshho..........",
+          "........ohhsSSSSSSshho..........",
+          "........ohhshhhhhhshho..........",
+          ".........ohhhhhhhhhho...........",
+          "..........ooohhhhooo............",
+          ".........ootttwwtttoo...........",
+          "........otTTttwwttTTto..........",
+          ".......otTttttwwttttTto.........",
+          "......ottttttdwwdtttttto........",
+          ".....okkkkkkkdwwdttttsto........",
+          "....oknppppkkdwwdtttto..........",
+          "....okwbwbwbkdttdtttto..........",
+          "....okwwwwwwkdttdttto...........",
+          "....okKKKKKKkdttdttto...........",
+          ".....oooooooo.ojjjjjo...........",
+          "..........ojjjJooJjjjo..........",
+          "..........ojjrJ..Jjjjo..........",
+          "..........ojjjJ..Jjrjo..........",
+          "..........oJJjo..oJJjo..........",
+          "..........ojjjo..ojjjo..........",
+          "..........obbo....obbo..........",
+          "..........owwo....owwo..........",
+          "..........oooo....oooo..........",
+          ".........gggggggggggggg.........",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        // Frame 2: Passo direito à frente, olhando para cima
+        [
+          "...........oooooooo.............",
+          "..........ohhhhhhhho............",
+          ".........ohHHhhhhHHho...........",
+          ".........ohsWeWeWssho...........",
+          "........ohhsseeeesshho..........",
+          "........ohhsSSSSSSshho..........",
+          "........ohhshhhhhhshho..........",
+          ".........ohhhhhhhhhho...........",
+          "..........ooohhhhooo............",
+          ".........ootttwwtttoo...........",
+          "........otTTttwwttTTto..........",
+          ".......otTttttwwttttTto.........",
+          "......ottttttdwwdtttttto........",
+          ".....okkkkkkkdwwdttttsto........",
+          "....oknppppkkdwwdtttto..........",
+          "....okwbwbwbkdttdtttto..........",
+          "....okwwwwwwkdttdttto...........",
+          "....okKKKKKKkdttdttto...........",
+          ".....oooooooo.dttdtsto..........",
+          "...........ojjjjjjjjo...........",
+          "..........ojjjJooJjjjo..........",
+          "..........ojjjJ..Jjrjo..........",
+          "..........ojjrJ..Jjjjo..........",
+          "..........oJJjo..oJJjo..........",
+          ".........ojjjo....ojjjo.........",
+          ".........obbo.....obbo..........",
+          ".........owwo.....owwo..........",
+          ".........oooo.....oooo..........",
+          "........ggggggggggggggg.........",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        // Frame 3: Passagem central 2 (bob natural 1px)
+        [
+          "................................",
+          "...........oooooooo.............",
+          "..........ohhhhhhhho............",
+          ".........ohHHhhhhHHho...........",
+          ".........ohsWeWeWssho...........",
+          "........ohhsseeeesshho..........",
+          "........ohhsSSSSSSshho..........",
+          "........ohhshhhhhhshho..........",
+          ".........ohhhhhhhhhho...........",
+          "..........ooohhhhooo............",
+          ".........ootttwwtttoo...........",
+          "........otTTttwwttTTto..........",
+          ".......otTttttwwttttTto.........",
+          "......ottttttdwwdtttttto........",
+          ".....okkkkkkkdwwdttttsto........",
+          "....oknppppkkdwwdtttto..........",
+          "....okwbwbwbkdttdtttto..........",
+          "....okwwwwwwkdttdttto...........",
+          "....okKKKKKKkdttdttto...........",
+          ".....oooooooo.ojjjjjo...........",
+          "..........ojjjJooJjjjo..........",
+          "..........ojjjJ..Jjjjo..........",
+          "..........ojjrJ..Jjrjo..........",
+          "..........oJJjo..oJJjo..........",
+          "..........ojjjo..ojjjo..........",
+          "..........obbo....obbo..........",
+          "..........owwo....owwo..........",
+          "..........oooo....oooo..........",
+          ".........gggggggggggggg.........",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ]
+      ],
+
+      // 2. SENTADO TOCANDO AO LADO DOS VÍDEOS - 2 frames
+      sitPlay: [
+        [
+          "...........oooooooo.............",
+          "..........ohhhhhhhho............",
+          ".........ohHHhhhhHHho...........",
+          ".........ohhhhhhhhhho...........",
+          "........ohhsssssssshhho.........",
+          "........ohhsWeWWesWhhho.........",
+          "........ohhsseeeesshhho.........",
+          "........ohhssSSSSsshhho.........",
+          "........ohhhshhhhshhhho.........",
+          ".........ohhhhhhhhhhho..........",
+          "..........ooohhhhhooo...........",
+          ".........ootttwwwtttoo..........",
+          "........otTTttwwwttTTto.........",
+          ".......otttttwwwwwttttto........",
+          "......otttttdwwwwwdttttto.......",
+          ".....okkkkkkkknpnkkkkkkkko......",
+          ".....okwbwbwbwbwbwbwbwbwko......",
+          ".....okwwwwwwwwwwwwwwwwwko......",
+          ".....okKKKKssoooossKKKKKko......",
+          "......ooooooojjjjjoooooo........",
+          ".......oaaaaajjjjjaaaaao........",
+          ".......oananaojjjoananao........",
+          ".......oaaaaaojjjoaaaaao........",
+          ".......oaaaaaoooaoaaaaao........",
+          "........obbo.......obbo.........",
+          "........owwo.......owwo.........",
+          "........oooo.......oooo.........",
+          "......gggggggggggggggggggg......",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        [
+          "................................",
+          "...........oooooooo.............",
+          "..........ohhhhhhhho............",
+          ".........ohHHhhhhHHho...........",
+          ".........ohhhhhhhhhho...........",
+          "........ohhsssssssshhho.........",
+          "........ohhsWeWWesWhhho.........",
+          "........ohhsseeeesshhho.........",
+          "........ohhssSSSSsshhho.........",
+          "........ohhhshhhhshhhho.........",
+          ".........ohhhhhhhhhhho..........",
+          "..........ooohhhhhooo...........",
+          ".........ootttwwwtttoo..........",
+          "........otTTttwwwttTTto.........",
+          ".......otttttwwwwwttttto........",
+          "......otttttdwwwwwdttttto.......",
+          ".....okkkkkkkknpnkkkkkkkko......",
+          ".....okwbwbwbwbwbwbwbwbwko......",
+          ".....okwwwwwwwwwwwwwwwwwko......",
+          ".....okKKKKssoooossKKKKKko......",
+          "......ooooooojjjjjoooooo........",
+          ".......oaaaaajjjjjaaaaao........",
+          ".......oananaojjjoananao........",
+          ".......oaaaaaojjjoaaaaao........",
+          ".......oaaaaaoooaoaaaaao........",
+          "........obbo.......obbo.........",
+          "........owwo.......owwo.........",
+          "........oooo.......oooo.........",
+          "......gggggggggggggggggggg......",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ]
+      ]
+    };
+
+    const canvas = document.getElementById('pixel-char-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let lastDrawnKey = '';
+    let playGrooveTimer = null;
+    let playFrame = 0;
+
+    function drawSprite(grid) {
+      if (!ctx || !grid) return;
+      ctx.clearRect(0, 0, 32, 40);
+      for (let y = 0; y < grid.length; y++) {
+        const row = grid[y];
+        for (let x = 0; x < row.length; x++) {
+          const color = PALETTE[row[x]];
+          if (color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, 1, 1);
+          }
+        }
+      }
+    }
+
+    function setSpriteState(key, grid) {
+      if (lastDrawnKey === key) return;
+      lastDrawnKey = key;
+      drawSprite(grid);
+    }
+
+    function startGrooveLoop() {
+      if (playGrooveTimer) return;
+      playGrooveTimer = setInterval(() => {
+        playFrame = (playFrame + 1) % 2;
+        setSpriteState(`sit-${playFrame}`, SPRITES.sitPlay[playFrame]);
+      }, 340);
+    }
+
+    function stopGrooveLoop() {
+      if (playGrooveTimer) {
+        clearInterval(playGrooveTimer);
+        playGrooveTimer = null;
+      }
+    }
 
     function updateParallaxAndCharacter() {
       const scrollY = window.scrollY;
@@ -439,10 +711,11 @@
       if (l2) l2.style.transform = `translate3d(0, ${scrollY * -0.18}px, 0)`;
       if (l3) l3.style.transform = `translate3d(0, ${Math.min(scrollY * 0.08, 40)}px, 0)`;
 
-      // 2. Verifica se algum vídeo está próximo do centro da tela
+      // 2. Verifica posição do nome no topo e se algum vídeo está ativo
       const rig = document.getElementById('character-rig');
       const state = document.getElementById('character-state');
       const badge = document.getElementById('char-badge');
+      const heroName = document.getElementById('hero-name');
       const demoSections = document.querySelectorAll('[data-demo-section]');
 
       let activeDemo = null;
@@ -454,29 +727,63 @@
         }
       });
 
-      if (activeDemo && winW >= 1024) {
-        // MODO SENTADO TOCANDO SINTETIZADOR AO LADO DO VÍDEO (Desktop)
-        rig.style.left = '18%';
-        rig.style.bottom = '24%';
-        state.classList.remove('char-floating');
-        state.classList.add('char-playing', 'char-sitting');
-        badge.textContent = activeDemo === 'kitten' ? '♪ TOCANDO: KITTEN STAGE 1' : '♪ TOCANDO: BUBBLES CALM';
-        badge.className = "mb-1 rounded-full border border-emerald-400/60 bg-zinc-950/95 px-3 py-0.5 font-mono text-[10px] text-emerald-300 shadow-lg";
-      } else if (activeDemo && winW < 1024) {
-        // Mobile: senta no canto inferior esquerdo tocando
-        rig.style.left = '22%';
-        rig.style.bottom = '14px';
-        state.classList.remove('char-floating');
-        state.classList.add('char-playing', 'char-sitting');
-        badge.textContent = '♪ PLAYING SYNTH';
+      if (scrollY < 24 && heroName) {
+        // MODO TOPO: Escorado à esquerda do bloco "ISMAILE / SOUND WORLD" sem cobrir letras ou pills
+        stopGrooveLoop();
+        state.classList.remove('char-playing');
+        const h1El = heroName.parentElement || heroName;
+        const h1Rect = h1El.getBoundingClientRect();
+        const charWidth = winW >= 640 ? 144 : 112;
+        const targetLeft = Math.max(8, h1Rect.left - charWidth * 0.92);
+        const targetTop = Math.max(96, h1Rect.top - (winW >= 640 ? 18 : 10));
+
+        rig.style.left = `${targetLeft}px`;
+        rig.style.top = `${targetTop}px`;
+        rig.style.bottom = 'auto';
+        rig.style.transform = 'translateX(0)';
+
+        setSpriteState('lean', SPRITES.lean);
+        badge.textContent = 'SMY • CHILLING AT TOP';
+        badge.className = "mb-1 rounded-full border border-cyan-400/40 bg-zinc-950/90 px-2.5 py-0.5 font-mono text-[10px] text-cyan-300 shadow-lg whitespace-nowrap";
+      } else if (activeDemo) {
+        // MODO VÍDEO: Senta ao lado do card e toca o teclado
+        state.classList.add('char-playing');
+        if (winW >= 1024) {
+          rig.style.left = '18%';
+          rig.style.top = 'auto';
+          rig.style.bottom = '24%';
+          rig.style.transform = 'translateX(-50%)';
+          badge.textContent = activeDemo === 'kitten' ? '♪ TOCANDO: KITTEN STAGE 1' : '♪ TOCANDO: BUBBLES CALM';
+        } else {
+          rig.style.left = '20%';
+          rig.style.top = 'auto';
+          rig.style.bottom = '14px';
+          rig.style.transform = 'translateX(-50%)';
+          badge.textContent = '♪ PLAYING SYNTH';
+        }
+        badge.className = "mb-1 rounded-full border border-emerald-400/60 bg-zinc-950/95 px-3 py-0.5 font-mono text-[10px] text-emerald-300 shadow-lg whitespace-nowrap";
+        startGrooveLoop();
       } else {
-        // MODO FLUTUANDO / EXPLORANDO NO SCROLL
-        rig.style.left = '50%';
-        rig.style.bottom = winW >= 640 ? '70px' : '48px';
-        state.classList.add('char-floating');
-        state.classList.remove('char-playing', 'char-sitting');
-        badge.textContent = 'SMY • SYNTH EXPLORER';
-        badge.className = "mb-1 rounded-full border border-cyan-400/40 bg-zinc-950/90 px-2.5 py-0.5 font-mono text-[10px] text-cyan-300 shadow-lg";
+        // MODO SCROLL: Caminhando para baixo (top-down olhando para cima) pelo corredor esquerdo livre
+        stopGrooveLoop();
+        state.classList.remove('char-playing');
+
+        if (winW >= 1024) {
+          rig.style.left = '14%';
+          rig.style.top = 'auto';
+          rig.style.bottom = '24%';
+          rig.style.transform = 'translateX(-50%)';
+        } else {
+          rig.style.left = '16%';
+          rig.style.top = 'auto';
+          rig.style.bottom = '16px';
+          rig.style.transform = 'translateX(-50%)';
+        }
+
+        const frameIndex = Math.floor(scrollY / 28) % SPRITES.walkDown.length;
+        setSpriteState(`walkDown-${frameIndex}`, SPRITES.walkDown[frameIndex]);
+        badge.textContent = 'SMY • WALKING & EXPLORING';
+        badge.className = "mb-1 rounded-full border border-violet-400/50 bg-zinc-950/90 px-2.5 py-0.5 font-mono text-[10px] text-violet-200 shadow-lg whitespace-nowrap";
       }
     }
 
