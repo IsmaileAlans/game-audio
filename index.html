@@ -186,8 +186,9 @@
 
           <div class="aspect-video w-full overflow-hidden rounded-2xl border border-zinc-800 bg-black shadow-inner">
             <iframe
+              id="yt-kitten"
               class="h-full w-full"
-              src="https://www.youtube.com/embed/j7hpnE6JPMM?rel=0&modestbranding=1"
+              src="https://www.youtube.com/embed/j7hpnE6JPMM?rel=0&modestbranding=1&enablejsapi=1"
               title="Kitten Stage 1 - Lo-Fi Game Music"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -222,8 +223,9 @@
 
           <div class="aspect-video w-full overflow-hidden rounded-2xl border border-zinc-800 bg-black shadow-inner">
             <iframe
+              id="yt-bubbles"
               class="h-full w-full"
-              src="https://www.youtube.com/embed/v_jpDFDpa4s?rel=0&modestbranding=1"
+              src="https://www.youtube.com/embed/v_jpDFDpa4s?rel=0&modestbranding=1&enablejsapi=1"
               title="Bubbles Calm - Aquatic Ambience"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -323,6 +325,35 @@
     let currentFrameSrc = '';
     let playGrooveTimer = null;
     let grooveStep = 0;
+    let lastActiveDemo = null;
+
+    function sendYouTubeCommand(iframeId, func) {
+      const iframe = document.getElementById(iframeId);
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func, args: '' }),
+          '*'
+        );
+      }
+    }
+
+    function controlYouTubeDemo(activeDemo) {
+      if (activeDemo === lastActiveDemo) return;
+      lastActiveDemo = activeDemo;
+
+      if (activeDemo === 'kitten') {
+        if (bgmPlaying) toggleBackgroundSynth();
+        sendYouTubeCommand('yt-bubbles', 'pauseVideo');
+        sendYouTubeCommand('yt-kitten', 'playVideo');
+      } else if (activeDemo === 'bubbles') {
+        if (bgmPlaying) toggleBackgroundSynth();
+        sendYouTubeCommand('yt-kitten', 'pauseVideo');
+        sendYouTubeCommand('yt-bubbles', 'playVideo');
+      } else {
+        sendYouTubeCommand('yt-kitten', 'pauseVideo');
+        sendYouTubeCommand('yt-bubbles', 'pauseVideo');
+      }
+    }
 
     function setCharSprite(src, transformCss = 'translateY(0px)') {
       if (charImg) {
@@ -378,6 +409,8 @@
           activeDemo = sec.getAttribute('data-demo-section');
         }
       });
+
+      controlYouTubeDemo(activeDemo);
 
       if (scrollY < 24 && heroName) {
         // MODO TOPO: Escorado à esquerda do bloco "ISMAILE / SOUND WORLD"
