@@ -157,7 +157,7 @@
 
   <!-- PERSONAGEM PIXEL ART TOP-DOWN COM TECLADO EMBAIXO DO BRAÇO -->
   <!-- No topo: escorado no nome ISMAILE | No scroll: caminha | Nos vídeos: senta e toca -->
-  <div id="character-rig" class="pointer-events-none fixed z-30" style="left: 50%; top: 140px; transform: translateX(-50%);">
+  <div id="character-rig" class="pointer-events-none absolute z-30" style="left: 50%; top: 140px;">
     <div id="character-state" class="relative flex flex-col items-center">
       <!-- Badge de status acima do personagem -->
       <div id="char-badge" class="mb-1 border-2 border-[#0e242e] bg-[#132235]/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-cyan-300 shadow-lg whitespace-nowrap">
@@ -512,11 +512,13 @@
       const demoSections = document.querySelectorAll('[data-demo-section]');
 
       let activeDemo = null;
+      let activeDemoRect = null;
       demoSections.forEach(sec => {
         const rect = sec.getBoundingClientRect();
         const secCenter = rect.top + rect.height / 2;
         if (Math.abs(secCenter - winH / 2) < winH * 0.42) {
           activeDemo = sec.getAttribute('data-demo-section');
+          activeDemoRect = rect;
         }
       });
 
@@ -530,24 +532,24 @@
         currentMode = 'top';
         const h1Rect = heroName.getBoundingClientRect();
         targetPos.x = Math.max(8, h1Rect.left - charW * 0.92);
-        targetPos.y = Math.max(80, h1Rect.top - (winW >= 640 ? 18 : 10));
-      } else if (activeDemo) {
+        targetPos.y = Math.max(80, h1Rect.top + scrollY - (winW >= 640 ? 18 : 10));
+      } else if (activeDemo && activeDemoRect) {
         currentMode = 'demo';
+        const demoCenterY = activeDemoRect.top + scrollY + activeDemoRect.height / 2 - charH / 2;
         if (winW >= 1024) {
           targetPos.x = winW * 0.18 - charW / 2;
-          targetPos.y = winH * 0.78 - charH;
+          targetPos.y = demoCenterY;
         } else {
           targetPos.x = winW * 0.20 - charW / 2;
-          targetPos.y = winH - 14 - charH;
+          targetPos.y = activeDemoRect.bottom + scrollY - charH - 14;
         }
       } else {
         currentMode = 'scroll';
+        targetPos.y = scrollY + winH * 0.55 - charH / 2;
         if (winW >= 1024) {
           targetPos.x = winW * 0.14 - charW / 2;
-          targetPos.y = winH * 0.78 - charH;
         } else {
           targetPos.x = winW * 0.16 - charW / 2;
-          targetPos.y = winH - 16 - charH;
         }
       }
     }
