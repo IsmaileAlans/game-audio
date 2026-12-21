@@ -157,7 +157,7 @@
 
   <!-- PERSONAGEM PIXEL ART TOP-DOWN COM TECLADO EMBAIXO DO BRAÇO -->
   <!-- No topo: escorado no nome ISMAILE | No scroll: caminha | Nos vídeos: senta e toca -->
-  <div id="character-rig" class="pointer-events-none fixed z-30 transition-[left,top,bottom] duration-500 ease-out" style="left: 50%; top: 140px; transform: translateX(-50%);">
+  <div id="character-rig" class="pointer-events-none fixed z-30" style="left: 50%; top: 140px; transform: translateX(-50%);">
     <div id="character-state" class="relative flex flex-col items-center">
       <!-- Badge de status acima do personagem -->
       <div id="char-badge" class="mb-1 border-2 border-[#0e242e] bg-[#132235]/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-cyan-300 shadow-lg whitespace-nowrap">
@@ -495,20 +495,19 @@
       }
     }
 
-    function updateParallaxAndCharacter() {
+    let charPos = { x: window.innerWidth * 0.5, y: 140 };
+    let targetPos = { x: window.innerWidth * 0.5, y: 140 };
+    let currentMode = 'top'; // 'top' | 'demo' | 'scroll'
+    let currentDemoName = null;
+    let walkTimer = 0;
+    let walkFrameIdx = 0;
+    let lastFrameTime = performance.now();
+
+    function updateTargetFromScroll() {
       const scrollY = window.scrollY;
-      if (scrollY < lastScrollY) {
-        isScrollingUp = true;
-      } else if (scrollY > lastScrollY) {
-        isScrollingUp = false;
-      }
-      lastScrollY = scrollY;
       const winH = window.innerHeight;
       const winW = window.innerWidth;
 
-      const rig = document.getElementById('character-rig');
-      const state = document.getElementById('character-state');
-      const badge = document.getElementById('char-badge');
       const heroName = document.getElementById('hero-name');
       const demoSections = document.querySelectorAll('[data-demo-section]');
 
@@ -522,66 +521,102 @@
       });
 
       controlYouTubeDemo(activeDemo);
+      currentDemoName = activeDemo;
+
+      const charH = winW >= 640 ? 192 : 160;
+      const charW = charH;
 
       if (scrollY < 24 && heroName) {
-        // MODO TOPO: Escorado à esquerda do título
-        stopGrooveLoop();
-        state.classList.remove('char-playing');
+        currentMode = 'top';
         const h1Rect = heroName.getBoundingClientRect();
-        const charWidth = winW >= 640 ? 192 : 160;
-        const targetLeft = Math.max(8, h1Rect.left - charWidth * 0.92);
-        const targetTop = Math.max(80, h1Rect.top - (winW >= 640 ? 18 : 10));
-
-        rig.style.left = `${targetLeft}px`;
-        rig.style.top = `${targetTop}px`;
-        rig.style.bottom = 'auto';
-        rig.style.transform = 'translateX(0)';
-
-        setCharSprite(WALK_FRAMES[0], 'translateY(0px)');
-        badge.textContent = 'SMY • CHILLING AT TOP';
-        badge.className = "mb-1 border-2 border-[#0e242e] bg-[#132235]/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-cyan-300 shadow-lg whitespace-nowrap";
+        targetPos.x = Math.max(8, h1Rect.left - charW * 0.92);
+        targetPos.y = Math.max(80, h1Rect.top - (winW >= 640 ? 18 : 10));
       } else if (activeDemo) {
-        // MODO VÍDEO: Ao lado do card sentando e tocando
-        state.classList.add('char-playing');
+        currentMode = 'demo';
         if (winW >= 1024) {
-          rig.style.left = '18%';
-          rig.style.top = 'auto';
-          rig.style.bottom = '22%';
-          rig.style.transform = 'translateX(-50%)';
-          badge.textContent = activeDemo === 'kitten' ? '♪ TOCANDO: KITTEN STAGE 1' : '♪ TOCANDO: BUBBLES CALM';
+          targetPos.x = winW * 0.18 - charW / 2;
+          targetPos.y = winH * 0.78 - charH;
         } else {
-          rig.style.left = '20%';
-          rig.style.top = 'auto';
-          rig.style.bottom = '14px';
-          rig.style.transform = 'translateX(-50%)';
-          badge.textContent = '♪ PLAYING SYNTH';
+          targetPos.x = winW * 0.20 - charW / 2;
+          targetPos.y = winH - 14 - charH;
         }
-        badge.className = "mb-1 border-2 border-[#0e242e] bg-[#065f46]/95 px-3 py-0.5 font-mono text-[10px] font-bold text-emerald-200 shadow-lg whitespace-nowrap";
-        startGrooveLoop();
       } else {
-        // MODO SCROLL: Caminhando
+        currentMode = 'scroll';
+        if (winW >= 1024) {
+          targetPos.x = winW * 0.14 - charW / 2;
+          targetPos.y = winH * 0.78 - charH;
+        } else {
+          targetPos.x = winW * 0.16 - charW / 2;
+          targetPos.y = winH - 16 - charH;
+        }
+      }
+    }
+
+    function animateCharacter(now) {
+      const dt = Math.min(50, now - lastFrameTime);
+      lastFrameTime = now;
+
+      const rig = document.getElementById('character-rig');
+      const state = document.getElementById('character-state');
+      const badge = document.getElementById('char-badge');
+
+      const dx = targetPos.x - charPos.x;
+      const dy = targetPos.y - charPos.y;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > 4) {
+        // Caminhada autônoma até o foco atual
         stopGrooveLoop();
         state.classList.remove('char-playing');
 
-        if (winW >= 1024) {
-          rig.style.left = '14%';
-          rig.style.top = 'auto';
-          rig.style.bottom = '22%';
-          rig.style.transform = 'translateX(-50%)';
-        } else {
-          rig.style.left = '16%';
-          rig.style.top = 'auto';
-          rig.style.bottom = '16px';
-          rig.style.transform = 'translateX(-50%)';
+        const speed = Math.max(2.6, Math.min(9.5, dist * 0.12)) * (dt / 16.67);
+        const stepDist = Math.min(dist, speed);
+        charPos.x += (dx / dist) * stepDist;
+        charPos.y += (dy / dist) * stepDist;
+
+        walkTimer += dt;
+        if (walkTimer >= 140) {
+          walkTimer = 0;
+          walkFrameIdx = (walkFrameIdx + 1) % 4;
         }
 
-        const activeWalkFrames = isScrollingUp ? WALK_UP_FRAMES : WALK_FRAMES;
-        const step = Math.floor(scrollY / 32) % activeWalkFrames.length;
-        const bob = (step % 2) === 0 ? 'translateY(0px)' : 'translateY(-4px)';
-        setCharSprite(activeWalkFrames[step], bob);
+        const frames = dy < -1.5 ? WALK_UP_FRAMES : WALK_FRAMES;
+        const bob = (walkFrameIdx % 2) === 0 ? 'translateY(0px)' : 'translateY(-4px)';
+        setCharSprite(frames[walkFrameIdx % frames.length], bob);
+
         badge.textContent = 'SMY • WALKING & EXPLORING';
         badge.className = "mb-1 border-2 border-[#0e242e] bg-[#132235]/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-300 shadow-lg whitespace-nowrap";
+      } else {
+        // Chegou no destino
+        charPos.x = targetPos.x;
+        charPos.y = targetPos.y;
+
+        if (currentMode === 'demo') {
+          state.classList.add('char-playing');
+          badge.textContent = currentDemoName === 'kitten' ? '♪ TOCANDO: KITTEN STAGE 1' : '♪ TOCANDO: BUBBLES CALM';
+          badge.className = "mb-1 border-2 border-[#0e242e] bg-[#065f46]/95 px-3 py-0.5 font-mono text-[10px] font-bold text-emerald-200 shadow-lg whitespace-nowrap";
+          startGrooveLoop();
+        } else {
+          stopGrooveLoop();
+          state.classList.remove('char-playing');
+          setCharSprite(WALK_FRAMES[0], 'translateY(0px)');
+          badge.textContent = currentMode === 'top' ? 'SMY • CHILLING AT TOP' : 'SMY • EXPLORING';
+          badge.className = "mb-1 border-2 border-[#0e242e] bg-[#132235]/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-cyan-300 shadow-lg whitespace-nowrap";
+        }
       }
+
+      if (rig) {
+        rig.style.left = `${charPos.x}px`;
+        rig.style.top = `${charPos.y}px`;
+        rig.style.bottom = 'auto';
+        rig.style.transform = 'translateX(0)';
+      }
+
+      requestAnimationFrame(animateCharacter);
+    }
+
+    function updateParallaxAndCharacter() {
+      updateTargetFromScroll();
     }
 
     // Pad sintetizado opcional em 432Hz para explorar a página
@@ -631,7 +666,12 @@
 
     window.addEventListener('scroll', updateParallaxAndCharacter, { passive: true });
     window.addEventListener('resize', updateParallaxAndCharacter);
-    window.addEventListener('load', updateParallaxAndCharacter);
+    window.addEventListener('load', () => {
+      updateTargetFromScroll();
+      charPos.x = targetPos.x;
+      charPos.y = targetPos.y;
+      requestAnimationFrame(animateCharacter);
+    });
   </script>
 </body>
 </html>
