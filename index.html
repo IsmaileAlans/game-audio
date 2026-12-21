@@ -321,12 +321,15 @@
     let bgmTimer = null;
 
     const WALK_FRAMES = ['sprites/walk-1.png', 'sprites/walk-2.png'];
+    const WALK_UP_FRAMES = ['sprites/walk-up-1.png', 'sprites/walk-up-2.png', 'sprites/walk-up-3.png', 'sprites/walk-up-4.png'];
     const PLAY_FRAMES = ['sprites/play-1.png', 'sprites/play-2.png', 'sprites/play-3.png', 'sprites/play-4.png'];
     const charImg = document.getElementById('pixel-char-img');
     let currentFrameSrc = '';
     let playGrooveTimer = null;
     let grooveStep = 0;
     let lastActiveDemo = null;
+    let lastScrollY = window.scrollY;
+    let isScrollingUp = false;
 
     function sendYouTubeCommand(iframeId, func) {
       const iframe = document.getElementById(iframeId);
@@ -385,6 +388,12 @@
 
     function updateParallaxAndCharacter() {
       const scrollY = window.scrollY;
+      if (scrollY < lastScrollY) {
+        isScrollingUp = true;
+      } else if (scrollY > lastScrollY) {
+        isScrollingUp = false;
+      }
+      lastScrollY = scrollY;
       const winH = window.innerHeight;
       const winW = window.innerWidth;
 
@@ -468,9 +477,10 @@
           rig.style.transform = 'translateX(-50%)';
         }
 
-        const step = Math.floor(scrollY / 32) % 2;
-        const bob = step === 0 ? 'translateY(0px)' : 'translateY(-4px)';
-        setCharSprite(WALK_FRAMES[step], bob);
+        const activeWalkFrames = isScrollingUp ? WALK_UP_FRAMES : WALK_FRAMES;
+        const step = Math.floor(scrollY / 32) % activeWalkFrames.length;
+        const bob = (step % 2) === 0 ? 'translateY(0px)' : 'translateY(-4px)';
+        setCharSprite(activeWalkFrames[step], bob);
         badge.textContent = 'SMY • WALKING & EXPLORING';
         badge.className = "mb-1 rounded-full border border-violet-400/50 bg-zinc-950/90 px-2.5 py-0.5 font-mono text-[10px] text-violet-200 shadow-lg whitespace-nowrap";
       }
