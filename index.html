@@ -432,10 +432,13 @@
     const WALK_FRAMES = ['sprites/walk-1.png', 'sprites/walk-2.png', 'sprites/walk-3.png', 'sprites/walk-4.png'];
     const WALK_UP_FRAMES = ['sprites/walk-up-1.png', 'sprites/walk-up-2.png', 'sprites/walk-up-3.png', 'sprites/walk-up-4.png'];
     const PLAY_FRAMES = ['sprites/play-1.png', 'sprites/play-2.png', 'sprites/play-3.png', 'sprites/play-4.png'];
+    const IDLE_FRAMES = ['sprites/idle-1.png', 'sprites/idle-2.png', 'sprites/idle-3.png', 'sprites/idle-4.png'];
     const charImg = document.getElementById('pixel-char-img');
     let currentFrameSrc = '';
     let playGrooveTimer = null;
     let grooveStep = 0;
+    let idleTimer = null;
+    let idleStep = 0;
     let lastActiveDemo = null;
     let lastScrollY = window.scrollY;
     let isScrollingUp = false;
@@ -492,6 +495,23 @@
       if (playGrooveTimer) {
         clearInterval(playGrooveTimer);
         playGrooveTimer = null;
+      }
+    }
+
+    function startIdleLoop() {
+      if (idleTimer) return;
+      idleStep = 0;
+      setCharSprite(IDLE_FRAMES[idleStep], 'translateY(0px)');
+      idleTimer = setInterval(() => {
+        idleStep = (idleStep + 1) % IDLE_FRAMES.length;
+        setCharSprite(IDLE_FRAMES[idleStep], 'translateY(0px)');
+      }, 320);
+    }
+
+    function stopIdleLoop() {
+      if (idleTimer) {
+        clearInterval(idleTimer);
+        idleTimer = null;
       }
     }
 
@@ -569,6 +589,7 @@
       if (dist > 4) {
         // Caminhada autônoma até o foco atual
         stopGrooveLoop();
+        stopIdleLoop();
         state.classList.remove('char-playing');
 
         const speed = Math.max(2.6, Math.min(9.5, dist * 0.12)) * (dt / 16.67);
@@ -594,6 +615,7 @@
         charPos.y = targetPos.y;
 
         if (currentMode === 'demo') {
+          stopIdleLoop();
           state.classList.add('char-playing');
           badge.textContent = currentDemoName === 'kitten' ? '♪ TOCANDO: KITTEN STAGE 1' : '♪ TOCANDO: BUBBLES CALM';
           badge.className = "mb-1 border-2 border-[#0e242e] bg-[#065f46]/95 px-3 py-0.5 font-mono text-[10px] font-bold text-emerald-200 shadow-lg whitespace-nowrap";
@@ -601,7 +623,7 @@
         } else {
           stopGrooveLoop();
           state.classList.remove('char-playing');
-          setCharSprite(WALK_FRAMES[0], 'translateY(0px)');
+          startIdleLoop();
           badge.textContent = currentMode === 'top' ? 'SMY • CHILLING AT TOP' : 'SMY • EXPLORING';
           badge.className = "mb-1 border-2 border-[#0e242e] bg-[#132235]/95 px-2.5 py-0.5 font-mono text-[10px] font-bold text-cyan-300 shadow-lg whitespace-nowrap";
         }
