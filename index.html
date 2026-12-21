@@ -321,6 +321,7 @@
     let bgmTimer = null;
 
     const WALK_FRAMES = ['sprites/walk-1.png', 'sprites/walk-2.png'];
+    const PLAY_FRAMES = ['sprites/play-1.png', 'sprites/play-2.png', 'sprites/play-3.png', 'sprites/play-4.png'];
     const charImg = document.getElementById('pixel-char-img');
     let currentFrameSrc = '';
     let playGrooveTimer = null;
@@ -367,10 +368,12 @@
 
     function startGrooveLoop() {
       if (playGrooveTimer) return;
+      grooveStep = 0;
+      setCharSprite(PLAY_FRAMES[grooveStep], 'translateY(0px)');
       playGrooveTimer = setInterval(() => {
-        grooveStep = (grooveStep + 1) % 2;
-        setCharSprite(WALK_FRAMES[grooveStep], grooveStep === 0 ? 'translateY(0px)' : 'translateY(-4px)');
-      }, 360);
+        grooveStep = (grooveStep + 1) % PLAY_FRAMES.length;
+        setCharSprite(PLAY_FRAMES[grooveStep], 'translateY(0px)');
+      }, 280);
     }
 
     function stopGrooveLoop() {
