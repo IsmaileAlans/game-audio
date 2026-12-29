@@ -425,7 +425,7 @@
             </div>
 
             <!-- FMOD EM AÇÃO (ESPAÇO PARA VÍDEO CURTO 30-45s) -->
-            <div class="mt-8 border-2 border-amber-400/50 bg-[#0b1624] p-5 sm:p-6">
+            <div data-demo-section="fmod" class="mt-8 border-2 border-amber-400/50 bg-[#0b1624] p-5 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
                   <span class="font-mono text-xs font-bold text-amber-400">FMOD STUDIO EM AÇÃO // REAL-TIME PARAMETERS</span>
@@ -440,8 +440,9 @@
               </p>
               <div class="aspect-video w-full border-2 border-[#2d6f85] bg-[#070f18] overflow-hidden">
                 <iframe
+                  id="yt-fmod"
                   class="w-full h-full"
-                  src="https://www.youtube.com/embed/Wyia1H_SGL4"
+                  src="https://www.youtube.com/embed/Wyia1H_SGL4?rel=0&modestbranding=1&enablejsapi=1"
                   title="FMOD Studio em Ação - Demonstração de Áudio Adaptativo (LED Raider)"
                   frameborder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -577,21 +578,31 @@
         if (bgmPlaying) toggleBackgroundSynth();
         sendYouTubeCommand('yt-bubbles', 'pauseVideo');
         sendYouTubeCommand('yt-stage3', 'pauseVideo');
+        sendYouTubeCommand('yt-fmod', 'pauseVideo');
         sendYouTubeCommand('yt-kitten', 'playVideo');
       } else if (activeDemo === 'bubbles') {
         if (bgmPlaying) toggleBackgroundSynth();
         sendYouTubeCommand('yt-kitten', 'pauseVideo');
         sendYouTubeCommand('yt-stage3', 'pauseVideo');
+        sendYouTubeCommand('yt-fmod', 'pauseVideo');
         sendYouTubeCommand('yt-bubbles', 'playVideo');
       } else if (activeDemo === 'stage3') {
         if (bgmPlaying) toggleBackgroundSynth();
         sendYouTubeCommand('yt-kitten', 'pauseVideo');
         sendYouTubeCommand('yt-bubbles', 'pauseVideo');
+        sendYouTubeCommand('yt-fmod', 'pauseVideo');
         sendYouTubeCommand('yt-stage3', 'playVideo');
+      } else if (activeDemo === 'fmod') {
+        if (bgmPlaying) toggleBackgroundSynth();
+        sendYouTubeCommand('yt-kitten', 'pauseVideo');
+        sendYouTubeCommand('yt-bubbles', 'pauseVideo');
+        sendYouTubeCommand('yt-stage3', 'pauseVideo');
+        sendYouTubeCommand('yt-fmod', 'playVideo');
       } else {
         sendYouTubeCommand('yt-kitten', 'pauseVideo');
         sendYouTubeCommand('yt-bubbles', 'pauseVideo');
         sendYouTubeCommand('yt-stage3', 'pauseVideo');
+        sendYouTubeCommand('yt-fmod', 'pauseVideo');
       }
     }
 
