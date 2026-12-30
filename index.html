@@ -378,6 +378,57 @@
 
       <div class="pixel-divider w-full opacity-75"></div>
 
+      <!-- ================= SEÇÃO 3C: VÍDEO DEMO 04 (PERSONAGEM SENTA À ESQUERDA E TOCA) ================= -->
+      <section id="demo-liberty" data-demo-section="liberty" class="relative flex min-h-screen items-center py-24 px-4 sm:px-8">
+        <div class="mx-auto grid w-full max-w-6xl gap-8 lg:grid-cols-12 items-center">
+          <!-- Espaço reservado à esquerda onde o personagem senta -->
+          <div class="hidden lg:block lg:col-span-4"></div>
+
+          <!-- Card do Vídeo à direita com moldura pixel art -->
+          <div class="lg:col-span-8 relative">
+            <div class="relative z-20 mx-auto -mb-4 w-fit pixel-plaque px-5 py-1.5 text-center">
+              <span class="font-mono text-xs sm:text-sm font-bold tracking-wider text-white">
+                <span class="text-amber-400">★</span> LIBERTY DRIFT — GTA IV INSPIRED <span class="text-amber-400">★</span>
+              </span>
+            </div>
+
+            <div class="pixel-frame p-4 sm:p-6 pt-7 sm:pt-8">
+              <span class="pixel-corner pixel-corner-tl"></span>
+              <span class="pixel-corner pixel-corner-tr"></span>
+              <span class="pixel-corner pixel-corner-bl"></span>
+              <span class="pixel-corner pixel-corner-br"></span>
+
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span class="border border-amber-400/50 bg-[#1e4d63] px-2.5 py-0.5 font-mono text-[11px] font-bold text-amber-200">
+                  URBAN ACTION • FMOD READY
+                </span>
+                <a href="https://www.youtube.com/watch?v=ZBgt-NzjTvs" target="_blank" rel="noopener noreferrer" class="bg-[#dc2626] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white hover:bg-[#b91c1c] transition">
+                  WATCH ON YOUTUBE
+                </a>
+              </div>
+
+              <div class="aspect-video w-full overflow-hidden border-2 border-[#0e1924] bg-black shadow-inner">
+                <iframe
+                  id="yt-liberty"
+                  class="h-full w-full"
+                  src="https://www.youtube.com/embed/ZBgt-NzjTvs?rel=0&modestbranding=1&enablejsapi=1"
+                  title="Liberty Drift | Urban Action Open-World Theme (GTA IV Inspired) | Original OST"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <p class="mt-4 text-sm leading-relaxed text-slate-200">
+                Trilha original de ação urbana inspirada na atmosfera sombria de GTA IV. Estruturada para jogos em tempo real com Intro, Loop Principal, Breakdown sem bateria, Drop de retorno e Loop de variação (-23 LUFS, pronta para FMOD Studio).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="pixel-divider w-full opacity-75"></div>
+
       <!-- ================= SEÇÃO 4: PIPELINE MUSICAL & FMOD ================= -->
       <section id="workflow" class="py-24 px-4 sm:px-8">
         <div class="mx-auto max-w-5xl relative">
@@ -578,30 +629,42 @@
         if (bgmPlaying) toggleBackgroundSynth();
         sendYouTubeCommand('yt-bubbles', 'pauseVideo');
         sendYouTubeCommand('yt-stage3', 'pauseVideo');
+        sendYouTubeCommand('yt-liberty', 'pauseVideo');
         sendYouTubeCommand('yt-fmod', 'pauseVideo');
         sendYouTubeCommand('yt-kitten', 'playVideo');
       } else if (activeDemo === 'bubbles') {
         if (bgmPlaying) toggleBackgroundSynth();
         sendYouTubeCommand('yt-kitten', 'pauseVideo');
         sendYouTubeCommand('yt-stage3', 'pauseVideo');
+        sendYouTubeCommand('yt-liberty', 'pauseVideo');
         sendYouTubeCommand('yt-fmod', 'pauseVideo');
         sendYouTubeCommand('yt-bubbles', 'playVideo');
       } else if (activeDemo === 'stage3') {
         if (bgmPlaying) toggleBackgroundSynth();
         sendYouTubeCommand('yt-kitten', 'pauseVideo');
         sendYouTubeCommand('yt-bubbles', 'pauseVideo');
+        sendYouTubeCommand('yt-liberty', 'pauseVideo');
         sendYouTubeCommand('yt-fmod', 'pauseVideo');
         sendYouTubeCommand('yt-stage3', 'playVideo');
+      } else if (activeDemo === 'liberty') {
+        if (bgmPlaying) toggleBackgroundSynth();
+        sendYouTubeCommand('yt-kitten', 'pauseVideo');
+        sendYouTubeCommand('yt-bubbles', 'pauseVideo');
+        sendYouTubeCommand('yt-stage3', 'pauseVideo');
+        sendYouTubeCommand('yt-fmod', 'pauseVideo');
+        sendYouTubeCommand('yt-liberty', 'playVideo');
       } else if (activeDemo === 'fmod') {
         if (bgmPlaying) toggleBackgroundSynth();
         sendYouTubeCommand('yt-kitten', 'pauseVideo');
         sendYouTubeCommand('yt-bubbles', 'pauseVideo');
         sendYouTubeCommand('yt-stage3', 'pauseVideo');
+        sendYouTubeCommand('yt-liberty', 'pauseVideo');
         sendYouTubeCommand('yt-fmod', 'playVideo');
       } else {
         sendYouTubeCommand('yt-kitten', 'pauseVideo');
         sendYouTubeCommand('yt-bubbles', 'pauseVideo');
         sendYouTubeCommand('yt-stage3', 'pauseVideo');
+        sendYouTubeCommand('yt-liberty', 'pauseVideo');
         sendYouTubeCommand('yt-fmod', 'pauseVideo');
       }
     }
@@ -756,7 +819,11 @@
             ? '♪ TOCANDO: KITTEN STAGE 1'
             : currentDemoName === 'bubbles'
               ? '♪ TOCANDO: BUBBLES CALM'
-              : '♪ TOCANDO: STAGE 03';
+              : currentDemoName === 'stage3'
+                ? '♪ TOCANDO: STAGE 03'
+                : currentDemoName === 'liberty'
+                  ? '♪ TOCANDO: LIBERTY DRIFT'
+                  : '♪ TOCANDO: FMOD DEMO';
           badge.className = "mb-1 border-2 border-[#0e242e] bg-[#065f46]/95 px-3 py-0.5 font-mono text-[10px] font-bold text-emerald-200 shadow-lg whitespace-nowrap";
           startGrooveLoop();
         } else {
